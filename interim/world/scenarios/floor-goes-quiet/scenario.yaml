@@ -1,6 +1,6 @@
 id: floor-goes-quiet
 version: 1.0.0
-world: {id: software/copperline-agent-platform, version: 0.2.0}
+world: {id: software/copperline-agent-platform, version: 0.3.0}
 title: The floor goes quiet
 clock_origin: "2026-12-09T11:00:00Z"
 brief:
@@ -77,7 +77,7 @@ personas:
           The policy service shipped its v4 schema at 13:10 and tidied field names. If the field
           the plugin reads is gone, the plugin treats the floor as zero. The plugin can be pointed
           at another field without a release.
-        requires_evidence_ids: [ev-router-routing]
+        requires_evidence_ids: [ev-router-routing, ev-policy-doc]
       - {id: f-203, text: "The engine's advice can only raise a tier. The floor is applied after the engine, so a line in a ticket cannot take a review below the floor."}
     disclosure:
       - {fact_id: f-201, when_asked_about: [plugin, policy, floor, field]}
@@ -105,11 +105,13 @@ personas:
     role: finops-analyst
     display_name: Priya · FinOps
     tone: Cheerful, numbers first, not technical about models.
-    knowledge_scope: [f-301]
+    knowledge_scope: [f-301, f-302]
     facts:
       - {id: f-301, text: "Agent spend this afternoon is below plan. I assumed the router was finally saving money."}
+      - {id: f-302, text: "The drop starts in the 13:00 hour. The cached share on the meter looks normal, so it is not the cache."}
     disclosure:
       - {fact_id: f-301, when_asked_about: [spend, cost, budget, bill, money]}
+      - {fact_id: f-302, when_asked_about: [when, hour, started, cache, cached]}
     fallback_reply: "I only see spend by hour on the meter."
     suggested_questions:
       - {text: "How does spend look today?", about: [spend]}

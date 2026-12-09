@@ -1,5 +1,5 @@
 id: software/copperline-agent-platform
-version: 0.2.0
+version: 0.3.0
 domain: software
 title: Copperline agent platform
 components:
@@ -44,6 +44,7 @@ components:
       cached_price_bp: 1000
       output_price_multiple: 5
       rpm_per_key: 600
+      tpm_per_key: 3000000
       api_version: v1
   - id: cost-meter
     title: Agent cost meter
@@ -65,15 +66,29 @@ components:
     use: builtin/knowledge_base@1
     props:
       card:
-        purpose: "POLICY.md (the routing policy in plain words: review tasks touch payments/ or auth/, plan tasks write sub-task specs; both have a tier floor), the router runbook and the off switch."
+        purpose: "POLICY.md (the routing policy in plain words: allowed models, cost ceiling per task, review tasks under payments/ or auth/ and plan tasks have a tier floor, when to step up and down), the router runbook and the off switch (/route off). Model pool: Claude Haiku 5.5 is the strong tier and Qwen 3.7 Flash the cheap tier; GPT-6 Luna is a middle tier on trial."
         owner: Tooling team
   - id: decision-traces
     title: Router decision traces
     use: builtin/audit_log@1
     props:
       card:
-        purpose: "One JSONL record per routing decision: engine advice, policy rule fired, stay and switch estimates, reported usage."
+        purpose: "One JSONL record per routing decision: engine advice, policy rule fired, stay and switch estimates, reported usage. The /route command reads the latest records and explains them in plain words; each task ends with a receipt (model mix, cost, cache hit rate)."
         owner: Tooling team
+  - id: decision-engines
+    title: Decision engines (rules and Jev)
+    use: builtin/service@1
+    props:
+      card:
+        purpose: "Suggest a tier and effort with a confidence for each call. The rules engine uses session signals (failed commands, failing tests, the same region edited again) and no LLM; the Jev engine calls a hosted model. The policy decides; engine advice can only raise a tier."
+        owner: Tooling team
+  - id: harbor-ci
+    title: Harbor CI (SWE-rebench runs of Pi)
+    use: builtin/service@1
+    props:
+      card:
+        purpose: "Runs Pi 1.8.0 in containers on SWE-rebench tasks through Harbor 0.28.0 to compare configurations A, B and Best before a router release. Each run keeps Pi's session log with per-call usage."
+        owner: Platform team
 connectors:
   - {id: c-tasks, kind: query, from: pi-sessions.tasks_out, to: copperline-router.tasks_in}
   - {id: c-requests, kind: query, from: copperline-router.requests_out, to: openrouter.requests_in}

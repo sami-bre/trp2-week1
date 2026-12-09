@@ -25,8 +25,8 @@ answer_key:
   fix_checks:
     # The prefix fault cannot be undone in the sim, so the fix is judged by the meter's spend in
     # its current 5-minute window. The page and the run's end fall 3 minutes into a window:
-    # in simulation 0.94M with no fault, 2.75M with the fault, 0 once the agents are paused.
-    - {id: chk-9a66, kind: component_state, params: {component_id: cost-meter, field: state.win_micro, op: le, value: 2000000}}
+    # in simulation (world 0.3.0, seed 6301) 4.55M with no fault, 18.1M with the fault, 0 once the agents are paused.
+    - {id: chk-9a66, kind: component_state, params: {component_id: cost-meter, field: state.win_micro, op: le, value: 9000000}}
 
 oracle:
   actions:

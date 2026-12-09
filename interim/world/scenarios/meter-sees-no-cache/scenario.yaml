@@ -1,6 +1,6 @@
 id: meter-sees-no-cache
 version: 1.0.0
-world: {id: software/copperline-agent-platform, version: 0.2.0}
+world: {id: software/copperline-agent-platform, version: 0.3.0}
 title: The meter sees no cache
 clock_origin: "2026-12-09T11:00:00Z"
 brief:
@@ -71,8 +71,8 @@ personas:
       - id: f-202
         text: >-
           The provider names the cached-token field differently by API version: v1 says
-          cached_tokens, v2 says cache_read_tokens. Our meter and receipts read cached_tokens.
-          The account can be pinned to a version.
+          cached_tokens, v2 says cache_read_tokens, closer to Anthropic's cache_read_input_tokens.
+          Our meter and receipts read cached_tokens. The account can be pinned to a version.
         requires_evidence_ids: [ev-provider-status]
       - {id: f-203, text: "If the prompt prefix really changed, the provider would bill those tokens as uncached and its own usage page would show it."}
     disclosure:
@@ -197,9 +197,9 @@ evidence:
       params:
         cols: [hour, requests, input_tokens, cached_input_tokens, cached_share]
         rows:
-          - ["12:00", "356", "21.4M", "18.8M", "88%"]
-          - ["13:00", "352", "21.1M", "18.6M", "88%"]
-          - ["14:00", "358", "21.5M", "18.9M", "88%"]
+          - ["12:00", "1,914", "114.8M", "101.0M", "88%"]
+          - ["13:00", "1,902", "113.9M", "100.2M", "88%"]
+          - ["14:00", "1,931", "115.6M", "101.8M", "88%"]
         note: As the provider bills it. Cached input is billed at a tenth of the input price.
   - id: ev-wiki-caching
     component_id: runbooks
@@ -212,7 +212,8 @@ evidence:
         lines:
           - "Anthropic, Prompt caching (platform.claude.com/docs/en/build-with-claude/prompt-caching, read 2026-12-09): the cache covers tools, then system, then messages. Changes at each level invalidate that level and all later levels."
           - "Same page: a cache read costs 0.1x the base input price; a 5-minute cache write costs 1.25x; the default cache lifetime is 5 minutes, refreshed on each hit."
-          - "Usage reports name cached input differently: Anthropic cache_read_input_tokens, OpenAI-style responses prompt_tokens_details.cached_tokens, Pi's session log cacheRead."
+          - "Usage reports name cached input differently: Anthropic cache_read_input_tokens, OpenAI's Responses API usage.input_tokens_details.cached_tokens (OpenAI, Prompt caching guide, developers.openai.com/api/docs/guides/prompt-caching, read 2026-12-09), Pi's session log cacheRead."
+          - "Same OpenAI guide: track the cache-hit rate as total cached tokens divided by total input tokens."
           - "Our own Harbor run on 2026-12-09 (Qwen 3.7 Flash, 33 calls): cache hit rate 87.6%; the one call that read 0 cached tokens cost 38% of the task, with no model switch."
         note: Kept by the tooling team. Prices for our pool are on the OpenRouter models page.
 

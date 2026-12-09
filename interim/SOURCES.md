@@ -18,7 +18,7 @@ Aliases follow the brief's reference list. "Observed" means we saw it ourselves;
 
 ## Usage reports name cached tokens differently
 
-- **Prompt caching prices A** and **Prompt caching prices B** (OpenAI): Anthropic reports `cache_read_input_tokens`. OpenAI-style responses report `prompt_tokens_details.cached_tokens`.
+- **Prompt caching prices A** and **Prompt caching prices B** (OpenAI): Anthropic reports `cache_read_input_tokens`. OpenAI's Responses API reports `usage.input_tokens_details.cached_tokens` (developers.openai.com/api/docs/guides/prompt-caching, opened 2026-12-09; the guide also defines the cache-hit rate as cached tokens over input tokens).
 - **Observed:** Pi's session log uses `cacheRead` and `cacheWrite`. Harbor's Pi adapter maps them (`docs/research/pi-notes.md`).
 - So one cached token travels under three names before it reaches a receipt. A reader keyed on the wrong name reads zero.
 - In the world, the `llm-provider` component's `usage_fields_renamed` fault (v1 `cached_tokens` → v2 `cache_read_tokens`) models this.

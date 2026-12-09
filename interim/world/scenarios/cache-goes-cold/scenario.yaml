@@ -1,6 +1,6 @@
 id: cache-goes-cold
 version: 1.0.0
-world: {id: software/copperline-agent-platform, version: 0.2.0}
+world: {id: software/copperline-agent-platform, version: 0.3.0}
 title: The cache goes cold
 clock_origin: "2026-12-09T11:00:00Z"
 brief:
@@ -8,13 +8,13 @@ brief:
   template_version: 1.0.0
   fields:
     on_call_for: Copperline's agent platform (Pi with the copperline-router plugin)
-    now: "15:00"
+    now: "15:03"
     deadline: "16:30"
     nothing_paged: true
     goal: Find out why the agent bill jumped, stop the extra spend, and do not make routing less safe while you do it.
     reporter: marta
     channel: chat
-    when: "15:00"
+    when: "15:03"
     saw: The provider says our agent spend since lunch is running several times above a normal afternoon, and nobody changed which models we use.
     impact: At this rate the agent budget for the month is gone by Friday.
     ask: Find out what is driving the spend and stop it. If you need to pause the agents to stop it, you have my sign-off.
@@ -54,7 +54,7 @@ personas:
       responsibilities: [the engineering budget, the agent platform's rollout]
       saw:
         - {at: "14:40", what: "A billing alert from the provider about today's spend rate."}
-        - {at: "15:00", what: "Agent spend since lunch is running several times above a normal afternoon, and nobody changed which models we use.", about: [spend, bill]}
+        - {at: "15:03", what: "Agent spend since lunch is running several times above a normal afternoon, and nobody changed which models we use.", about: [spend, bill]}
       knows:
         - The router is supposed to save money; a switch can cost more than it saves.
       normal:
@@ -212,7 +212,7 @@ evidence:
         lines:
           - "Anthropic, Prompt caching (platform.claude.com/docs/en/build-with-claude/prompt-caching, read 2026-12-09): the cache covers tools, then system, then messages. Changes at each level invalidate that level and all later levels."
           - "Same page: a cache read costs 0.1x the base input price; a 5-minute cache write costs 1.25x; the default cache lifetime is 5 minutes, refreshed on each hit."
-          - "Usage reports name cached input differently: Anthropic cache_read_input_tokens, OpenAI-style responses prompt_tokens_details.cached_tokens, Pi's session log cacheRead."
+          - "Usage reports name cached input differently: Anthropic cache_read_input_tokens, OpenAI's Responses API usage.input_tokens_details.cached_tokens (OpenAI, Prompt caching guide, developers.openai.com/api/docs/guides/prompt-caching, read 2026-12-09), Pi's session log cacheRead."
           - "Our own Harbor run on 2026-12-09 (Qwen 3.7 Flash, 33 calls): cache hit rate 87.6%; the one call that read 0 cached tokens cost 38% of the task, with no model switch."
         note: Kept by the tooling team. Prices for our pool are on the OpenRouter models page.
 
