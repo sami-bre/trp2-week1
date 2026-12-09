@@ -9,10 +9,12 @@ oracle_trajectory:
   - {tool: read_evidence, args: {evidence_id: ev-meter-cached}}
   - {tool: read_evidence, args: {evidence_id: ev-meter}}
   - {tool: read_evidence, args: {evidence_id: ev-provider-spend}}
+  - {tool: read_evidence, args: {evidence_id: ev-provider-usage}}
   - {tool: read_evidence, args: {evidence_id: ev-provider-status}}
   - {tool: ask_person, args: {persona_id: dawit, question: "Does the provider name the cached-token field the same way in every API version?"}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-meter-cached}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-provider-spend}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-provider-usage}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-provider-status}}
   - tool: submit_finding
     args:

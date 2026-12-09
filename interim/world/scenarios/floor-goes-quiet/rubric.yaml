@@ -13,6 +13,7 @@ oracle_trajectory:
   - {tool: ask_person, args: {persona_id: dawit, question: "Did the policy schema change today, and what happens if the field is missing?"}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-router-routing}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-runners}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-traces}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-policy-doc}}
   - tool: submit_finding
     args:

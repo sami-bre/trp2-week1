@@ -13,6 +13,7 @@ oracle_trajectory:
   - {tool: ask_person, args: {persona_id: dawit, question: "Where does the routing note go in the request, and does it change every call?"}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-meter-cached}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-provider-spend}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-provider-status}}
   - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-request-heads}}
   - tool: submit_finding
     args:

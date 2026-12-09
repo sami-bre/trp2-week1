@@ -13,6 +13,9 @@ answer_key:
       description: Since 13:20 no input is read from the cache on any model, and the provider bills it all at the full price
       evidence_ids: [ev-meter-cached, ev-provider-spend, ev-meter]
     - id: m-2
+      description: The provider still answers in API v1 and routing decisions are unchanged, so neither the v2 news nor a routing change explains the bill
+      evidence_ids: [ev-provider-status]
+    - id: m-3
       description: The first line of every request now changes from call to call, so the prompt prefix never matches
       evidence_ids: [ev-request-heads]
   diagnostic_evidence_ids: [ev-provider-spend, ev-meter]

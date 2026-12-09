@@ -13,6 +13,9 @@ answer_key:
       description: The meter reads zero cached tokens since 13:30 while the provider still bills most input as cached
       evidence_ids: [ev-meter-cached, ev-meter, ev-provider-spend]
     - id: m-2
+      description: The provider's own usage page still bills about 88% of input as cached after 13:30, so the cache works and the Pi release did not break it
+      evidence_ids: [ev-provider-usage]
+    - id: m-3
       description: The provider account now answers in API v2, which names the cached-token field differently from what the meter reads
       evidence_ids: [ev-provider-status]
   diagnostic_evidence_ids: [ev-meter-cached, ev-provider-status]

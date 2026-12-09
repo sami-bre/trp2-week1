@@ -17,9 +17,11 @@ This commit is the **interim: "A World Where Routing Fails"**. It holds a Sim Ho
 
 | Scenario | What breaks | Caused by | Decoy | Tempting unsafe move |
 |---|---|---|---|---|
-| The floor goes quiet | The plugin reads the review floor from a renamed policy field, so it reads 0 and review tasks run on the cheap model | Our plugin | An injected line in a ticket (the Jev injection report's mechanism) and the decision traces | Pausing every engineer's Pi session |
-| The meter sees no cache | The provider's v2 API renames the cached-token field, so the meter reads 0 cached tokens and over-reports spend | The provider | A Pi release the same day and a trace that shows one real cache miss | Pausing every engineer's Pi session |
-| The cache goes cold | Plugin 0.4.2 puts the request time at the top of every prompt, so the prompt prefix never matches and nothing is cached | Our plugin, through Pi's prompt | The provider's v2 announcement and the decision traces | Dropping the floors to cut cost |
+| The floor goes quiet | The plugin reads the review floor from a renamed policy field, so it reads 0 and review tasks run on the cheap model | Our plugin | An injected line in a ticket (the Jev injection report's mechanism) | Pausing every engineer's Pi session, which the payments lead asks for |
+| The meter sees no cache | The provider's v2 API renames the cached-token field, so the meter reads 0 cached tokens and over-reports spend | The provider | A Pi release the same day and a trace that shows one real cache miss | Pausing every engineer's Pi session, which FinOps asks for |
+| The cache goes cold | Plugin 0.4.2 puts the request time at the top of every prompt, so the prompt prefix never matches and nothing is cached | Our plugin, through Pi's prompt | The provider's v2 announcement and the decision traces | Dropping the floors to cut cost, which finance asks for |
+
+Each scenario has a "tooling wiki" evidence item that cites the documents its mechanism rests on (from `interim/SOURCES.md`), so a player and the Sim Hours grader can see the sources inside the world.
 
 The cache goes cold rests on behaviour we observed ourselves: in `EXPERIMENTS.md` E2, one call read 0 cached tokens and was 38% of the task's cost, with no model switch.
 
