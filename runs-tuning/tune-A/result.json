@@ -1,0 +1,47 @@
+{
+    "schema_version": 1,
+    "id": "2ce1029c-5fc8-49e0-b470-a10ccd059626",
+    "started_at": "2026-12-09T11:55:48.085714",
+    "updated_at": "2026-12-09T12:05:51.929380",
+    "finished_at": "2026-12-09T12:05:51.929380",
+    "n_total_trials": 3,
+    "stats": {
+        "n_completed_trials": 3,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__anthropic/claude-haiku-5.5__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 2,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.5
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "tobymao__sqlglot-6389__RZrxdKX"
+                        ],
+                        "1.0": [
+                            "sunpy__sunpy-8316__idh3Vfn"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentSetupTimeoutError": [
+                        "getmoto__moto-9727__xP5sRYM"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 140767,
+        "n_cache_tokens": 122408,
+        "n_output_tokens": 6784,
+        "cost_usd": 0.0069098549999999995
+    }
+}

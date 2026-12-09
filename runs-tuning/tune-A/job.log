@@ -1,0 +1,41 @@
+Inference credentials: 1 mappings across 3 trials
+pi / openrouter (3 trials): OPENROUTER_API_KEY → OPENROUTER_API_KEY; base URL=https://openrouter.ai/api/v1 (best guess; not injected); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__f1373dc213c5d0bc5f19657784e83a66: docker inspect returned 1
+Skipping image OS validation for hb__0637c6854d4c081fbd0395e97aee7020: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: pi_instruction_db6df63f30574499a228bb352c92a95c="$PI_INSTRUCTION_DB6DF63F30574499A228BB352C92A95C"; unset PI_INSTRUCTION_DB6DF63F30574499A228BB352C92A95C; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_db6df63f30574499a228bb352c92a95c" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider openrouter --model anthropic/claude-haiku-5.5 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Running command: pi_instruction_3e8bfbca345d40a6b223f5be1c728c24="$PI_INSTRUCTION_3E8BFBCA345D40A6B223F5BE1C728C24"; unset PI_INSTRUCTION_3E8BFBCA345D40A6B223F5BE1C728C24; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_3e8bfbca345d40a6b223f5be1c728c24" | pi --print --mode json --session-dir /logs/agent/pi/sessions --provider openrouter --model anthropic/claude-haiku-5.5 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs-tuning/tune-A/sunpy__sunpy-8316__idh3Vfn/agent/trajectory.json
+Collecting main service artifacts
+Command outputs captured
+Wrote Pi trajectory to runs-tuning/tune-A/tobymao__sqlglot-6389__RZrxdKX/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for hb__359660e5c6073c0f503c848ff6f9583f: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Trial getmoto__moto-9727__xP5sRYM failed: Agent setup timed out after 360.0 seconds
+Collecting main service artifacts
+Not retrying trial because the maximum number of retries has been reached

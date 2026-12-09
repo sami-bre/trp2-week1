@@ -1,0 +1,618 @@
+Updated 1 path from 8812a7fb
+============================= test session starts ==============================
+collecting ... collected 45 items
+
+tests/dialects/test_mysql.py::TestMySQL::test_analyze PASSED             [  2%]
+tests/dialects/test_mysql.py::TestMySQL::test_at_time_zone PASSED        [  4%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal 
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal PASSED        [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions 
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions PASSED [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_convert 
+tests/dialects/test_mysql.py::TestMySQL::test_convert PASSED             [ 11%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format 
+tests/dialects/test_mysql.py::TestMySQL::test_date_format PASSED         [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_ddl FAILED                 [ 15%]
+tests/dialects/test_mysql.py::TestMySQL::test_escape 
+tests/dialects/test_mysql.py::TestMySQL::test_escape PASSED              [ 17%]
+tests/dialects/test_mysql.py::TestMySQL::test_explain PASSED             [ 20%]
+tests/dialects/test_mysql.py::TestMySQL::test_grant 
+tests/dialects/test_mysql.py::TestMySQL::test_grant PASSED               [ 22%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal 
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal PASSED [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_identity PASSED            [ 26%]
+tests/dialects/test_mysql.py::TestMySQL::test_introducers 
+tests/dialects/test_mysql.py::TestMySQL::test_introducers PASSED         [ 28%]
+tests/dialects/test_mysql.py::TestMySQL::test_is_null 
+tests/dialects/test_mysql.py::TestMySQL::test_is_null PASSED             [ 31%]
+tests/dialects/test_mysql.py::TestMySQL::test_json_object PASSED         [ 33%]
+tests/dialects/test_mysql.py::TestMySQL::test_json_value PASSED          [ 35%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against 
+tests/dialects/test_mysql.py::TestMySQL::test_match_against PASSED       [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_mod PASSED                 [ 40%]
+tests/dialects/test_mysql.py::TestMySQL::test_monthname 
+tests/dialects/test_mysql.py::TestMySQL::test_monthname PASSED           [ 42%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql 
+tests/dialects/test_mysql.py::TestMySQL::test_mysql PASSED               [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time 
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time PASSED          [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time_python311 PASSED [ 48%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format 
+tests/dialects/test_mysql.py::TestMySQL::test_number_format PASSED       [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_revoke 
+tests/dialects/test_mysql.py::TestMySQL::test_revoke PASSED              [ 53%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div 
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div PASSED            [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_set_variable PASSED        [ 57%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_columns PASSED        [ 60%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_db_like_or_where_sql PASSED [ 62%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_engine PASSED         [ 64%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_errors PASSED         [ 66%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_events PASSED         [ 68%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_grants PASSED         [ 71%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_index 
+tests/dialects/test_mysql.py::TestMySQL::test_show_index PASSED          [ 73%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_like_or_where PASSED  [ 75%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_name PASSED           [ 77%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_processlist PASSED    [ 80%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_profile PASSED        [ 82%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_replica_status PASSED [ 84%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_simple PASSED         [ 86%]
+tests/dialects/test_mysql.py::TestMySQL::test_show_tables PASSED         [ 88%]
+tests/dialects/test_mysql.py::TestMySQL::test_string_literals 
+tests/dialects/test_mysql.py::TestMySQL::test_string_literals PASSED     [ 91%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc 
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc PASSED     [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_types 
+tests/dialects/test_mysql.py::TestMySQL::test_types PASSED               [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_utc_time PASSED            [ 97%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units 
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units PASSED [100%]
+
+=================================== FAILURES ===================================
+E   sqlglot.errors.ParseError: Expecting ). Line 1, Col: 48.
+      CREATE TABLE test (id INT, PRIMARY KEY [4m"pk_name"[0m (id))
+/testbed/sqlglot/parser.py:1750: sqlglot.errors.ParseError: Expecting ). Line 1, Col: 48.
+==================================== PASSES ====================================
+_________________________ TestMySQL.test_bits_literal __________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT 0b1011 -> bigquery] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> clickhouse] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> databricks] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> drill] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> hive] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> mysql] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> oracle] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> postgres] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> presto] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> redshift] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> snowflake] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> spark] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> sqlite] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> tableau] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> teradata] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> trino] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT 0b1011 -> tsql] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> bigquery] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> clickhouse] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> databricks] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> drill] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> hive] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> mysql] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> oracle] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> postgres] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> presto] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> redshift] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> snowflake] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> spark] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> sqlite] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> tableau] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> teradata] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> trino] [  6%]
+tests/dialects/test_mysql.py::TestMySQL::test_bits_literal SUBPASSED[SELECT b'1011' -> tsql] [  6%]
+______________________ TestMySQL.test_canonical_functions ______________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[CHAR(10) -> mysql] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CHAR(10) -> presto] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CHAR(10) -> sqlite] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CHAR(10) -> tsql] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> mysql] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> oracle] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> postgres] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> tsql] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> sqlite] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> duckdb] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> hive] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> bigquery] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> redshift] [  8%]
+tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions SUBPASSED[CREATE TABLE t (foo BLOB) -> clickhouse] [  8%]
+____________________________ TestMySQL.test_convert ____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[CONVERT(x USING latin1) -> mysql] [ 11%]
+tests/dialects/test_mysql.py::TestMySQL::test_convert SUBPASSED[CAST(x AS CHAR CHARACTER SET latin1) -> mysql] [ 11%]
+__________________________ TestMySQL.test_date_format __________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%Y') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%Y') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%m') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%m') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%d') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%d') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%Y-%m-%d') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%Y-%m-%d') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15 22:23:34', '%H') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15 22:23:34', '%H') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%w') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2017-06-15', '%w') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2024-08-22 14:53:12', '%a') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2024-08-22 14:53:12', '%a') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2009-10-04 22:23:00', '%a %M %Y') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2009-10-04 22:23:00', '%a %M %Y') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2007-10-04 22:23:00', '%H:%i:%s') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('2007-10-04 22:23:00', '%H:%i:%s') -> snowflake] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('1900-10-04 22:23:00', '%d %y %a %d %m %b') -> mysql] [ 13%]
+tests/dialects/test_mysql.py::TestMySQL::test_date_format SUBPASSED[SELECT DATE_FORMAT('1900-10-04 22:23:00', '%d %y %a %d %m %b') -> snowflake] [ 13%]
+____________________________ TestMySQL.test_escape _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED['a \' b '' ' -> mysql] [ 17%]
+tests/dialects/test_mysql.py::TestMySQL::test_escape SUBPASSED['a \' b '' ' -> spark] [ 17%]
+_____________________________ TestMySQL.test_grant _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[Testing MySQL's GRANT command statement: GRANT 'role1', 'role2' TO 'user1'@'localhost', 'user2'@'localhost'] [ 22%]
+tests/dialects/test_mysql.py::TestMySQL::test_grant SUBPASSED[Testing MySQL's GRANT command statement: GRANT SELECT ON world.* TO 'role3'] [ 22%]
+tests/dialects/test_mysql.py::TestMySQL::test_grant SUBPASSED[Testing MySQL's GRANT command statement: GRANT SELECT ON db2.invoice TO 'jeffrey'@'localhost'] [ 22%]
+tests/dialects/test_mysql.py::TestMySQL::test_grant SUBPASSED[Testing MySQL's GRANT command statement: GRANT INSERT ON `d%`.* TO u] [ 22%]
+tests/dialects/test_mysql.py::TestMySQL::test_grant SUBPASSED[Testing MySQL's GRANT command statement: GRANT ALL ON test.* TO ''@'localhost'] [ 22%]
+tests/dialects/test_mysql.py::TestMySQL::test_grant SUBPASSED[Testing MySQL's GRANT command statement: GRANT SELECT (col1), INSERT (col1, col2) ON mydb.mytbl TO 'someuser'@'somehost'] [ 22%]
+tests/dialects/test_mysql.py::TestMySQL::test_grant SUBPASSED[Testing MySQL's GRANT command statement: GRANT SELECT, INSERT, UPDATE ON *.* TO u2] [ 22%]
+______________________ TestMySQL.test_hexadecimal_literal ______________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT X'1A' -> mysql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xz -> mysql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> bigquery] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> clickhouse] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> databricks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> drill] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> duckdb] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> hive] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> mysql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> oracle] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> postgres] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> presto] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> redshift] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> snowflake] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> spark] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> sqlite] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> starrocks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> tableau] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> teradata] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> trino] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC -> tsql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> bigquery] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> clickhouse] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> databricks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> drill] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> duckdb] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> hive] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> mysql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> oracle] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> postgres] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> presto] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> redshift] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> snowflake] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> spark] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> sqlite] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> starrocks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> tableau] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> teradata] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> trino] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0xCC  -> tsql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> bigquery] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> clickhouse] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> databricks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> drill] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> duckdb] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> hive] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> mysql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> oracle] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> postgres] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> presto] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> redshift] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> snowflake] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> spark] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> sqlite] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> starrocks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> tableau] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> teradata] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> trino] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'CC' -> tsql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> bigquery] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> clickhouse] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> databricks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> drill] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> duckdb] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> hive] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> mysql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> oracle] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> postgres] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> presto] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> redshift] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> snowflake] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> spark] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> sqlite] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> starrocks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> tableau] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> teradata] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> trino] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT 0x0000CC -> tsql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> bigquery] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> clickhouse] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> databricks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> drill] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> duckdb] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> hive] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> mysql] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> oracle] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> postgres] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> presto] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> redshift] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> snowflake] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> spark] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> sqlite] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> starrocks] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> tableau] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> teradata] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> trino] [ 24%]
+tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal SUBPASSED[SELECT x'0000CC' -> tsql] [ 24%]
+__________________________ TestMySQL.test_introducers __________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[mysql -> _utf8mb4 'hola'] [ 28%]
+tests/dialects/test_mysql.py::TestMySQL::test_introducers SUBPASSED[_utf8mb4 'hola' -> mysql] [ 28%]
+tests/dialects/test_mysql.py::TestMySQL::test_introducers SUBPASSED[mysql -> N'some text'] [ 28%]
+tests/dialects/test_mysql.py::TestMySQL::test_introducers SUBPASSED[N'some text' -> mysql] [ 28%]
+tests/dialects/test_mysql.py::TestMySQL::test_introducers SUBPASSED[mysql -> _latin1 x'4D7953514C'] [ 28%]
+tests/dialects/test_mysql.py::TestMySQL::test_introducers SUBPASSED[_latin1 x'4D7953514C' -> mysql] [ 28%]
+____________________________ TestMySQL.test_is_null ____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT ISNULL(x) -> ] [ 31%]
+tests/dialects/test_mysql.py::TestMySQL::test_is_null SUBPASSED[SELECT ISNULL(x) -> mysql] [ 31%]
+_________________________ TestMySQL.test_match_against _________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[ -> MATCH(col1, col2, col3) AGAINST('abc')] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[mysql -> MATCH(col1, col2, col3) AGAINST('abc')] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(col1, col2, col3) AGAINST('abc') -> ] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(col1, col2, col3) AGAINST('abc') -> mysql] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(col1, col2, col3) AGAINST('abc') -> postgres] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(col1, col2) AGAINST('abc' IN NATURAL LANGUAGE MODE) -> mysql] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(col1, col2) AGAINST('abc' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION) -> mysql] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(col1, col2) AGAINST('abc' IN BOOLEAN MODE) -> mysql] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(col1, col2) AGAINST('abc' WITH QUERY EXPANSION) -> mysql] [ 37%]
+tests/dialects/test_mysql.py::TestMySQL::test_match_against SUBPASSED[MATCH(a.b) AGAINST('abc') -> mysql] [ 37%]
+___________________________ TestMySQL.test_monthname ___________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[MONTHNAME(x) -> ] [ 42%]
+tests/dialects/test_mysql.py::TestMySQL::test_monthname SUBPASSED[MONTHNAME(x) -> mysql] [ 42%]
+_____________________________ TestMySQL.test_mysql _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT CHAR_LENGTH('foo') -> duckdb] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT CHAR_LENGTH('foo') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT CHAR_LENGTH('foo') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[Testing MySQL's CHAR_LENGTH] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT CHARACTER_LENGTH('foo') -> duckdb] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT CHARACTER_LENGTH('foo') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT CHARACTER_LENGTH('foo') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[Testing MySQL's CHARACTER_LENGTH] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CURDATE() -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CURDATE() -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[postgres -> SELECT CONCAT('11', '22')] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT CONCAT('11', '22') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT CONCAT('11', '22') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[postgres -> SELECT department, GROUP_CONCAT(name) AS employee_names FROM data GROUP BY department] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[mysql -> SELECT UNIX_TIMESTAMP(CAST('2024-04-29 12:00:00' AS DATETIME))] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[postgres -> SELECT UNIX_TIMESTAMP(CAST('2024-04-29 12:00:00' AS DATETIME))] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[sqlite -> SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]')] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[sqlite -> SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]')] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[postgres -> SELECT * FROM x LEFT JOIN y ON x.id = y.id UNION ALL SELECT * FROM x RIGHT JOIN y ON x.id = y.id WHERE NOT EXISTS(SELECT 1 FROM x WHERE x.id = y.id) ORDER BY 1 LIMIT 0] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[postgres -> SELECT * FROM t1 LEFT OUTER JOIN t2 ON t1.x = t2.x UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 ON t1.x = t2.x WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x)] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[postgres -> SELECT * FROM t1 LEFT OUTER JOIN t2 USING (x) UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 USING (x) WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x)] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[postgres -> SELECT * FROM t1 LEFT OUTER JOIN t2 USING (x, y) UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 USING (x, y) WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x AND t1.y = t2.y)] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[mysql -> a XOR b] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[snowflake -> a XOR b] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[a XOR b -> duckdb] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[a XOR b -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[a XOR b -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[a XOR b -> snowflake] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[a XOR b -> trino] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> presto] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> snowflake] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> trino] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> bigquery] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CAST(x AS TEXT) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CAST(x AS TEXT) -> presto] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CAST(x AS TEXT) -> starrocks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CAST(x AS SIGNED) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CAST(x AS SIGNED INTEGER) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CAST(x AS UNSIGNED) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[CAST(x AS UNSIGNED INTEGER) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[TIME_STR_TO_TIME(x) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT 17 MEMBER OF('[23, "abc", 17, "ab", 10]') -> ] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT 17 MEMBER OF('[23, "abc", 17, "ab", 10]') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT DATE_ADD('2023-06-23 12:00:00', INTERVAL 2 * 2 MONTH) FROM foo -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT * FROM t LOCK IN SHARE MODE -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT DATE(DATE_SUB(`dt`, INTERVAL DAYOFMONTH(`dt`) - 1 DAY)) AS __timestamp FROM tableT -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR UPDATE -> ] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR UPDATE -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR UPDATE -> oracle] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR UPDATE -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR UPDATE -> redshift] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR UPDATE -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR SHARE -> ] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR SHARE -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR SHARE -> oracle] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR SHARE -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[SELECT a FROM tbl FOR SHARE -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(x ORDER BY y SEPARATOR z) -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(x ORDER BY y SEPARATOR z) -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(x ORDER BY y SEPARATOR z) -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(x ORDER BY y SEPARATOR z) -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(x ORDER BY y SEPARATOR z) -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '') -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '') -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR ',') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR ',') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR ',') -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR ',') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR ',') -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR ',') -> presto] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR '') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR '') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR '') -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR '') -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c SEPARATOR '') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '') -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '') -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '') -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '') -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '') -> mysql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '') -> sqlite] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '') -> tsql] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '') -> databricks] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '') -> postgres] [ 44%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql SUBPASSED[
+            CREATE TABLE `t_customer_account` (
+              `id` int(11) NOT NULL AUTO_INCREMENT,
+              `customer_id` int(11) DEFAULT NULL COMMENT '客户id',
+              `bank` varchar(100) COLLATE utf8_bin DEFAULT NULL COMMENT '行别',
+              `account_no` varchar(100) COLLATE utf8_bin DEFAULT NULL COMMENT '账号',
+              PRIMARY KEY (`id`)
+            ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='客户账户表'
+             -> mysql]                                                   [ 44%]
+__________________________ TestMySQL.test_mysql_time ___________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT TO_DAYS(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[SELECT TO_DAYS(x) -> presto] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[presto -> SELECT DATEDIFF(x, y)] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[redshift -> SELECT DATEDIFF(x, y)] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[SELECT DATEDIFF(x, y) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[SELECT DATEDIFF(x, y) -> presto] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[SELECT DATEDIFF(x, y) -> redshift] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAYOFYEAR(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAYOFYEAR(x) -> ] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAYOFMONTH(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAYOFMONTH(x) -> ] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAYOFWEEK(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAYOFWEEK(x) -> ] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[WEEKOFYEAR(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[WEEKOFYEAR(x) -> ] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAY(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[DAY(x) -> ] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[WEEK(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[WEEK(x) -> ] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[YEAR(x) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[YEAR(x) -> ] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[ -> DATE(x)] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[ -> STR_TO_DATE(x, '%M')] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[STR_TO_DATE(x, '%Y-%m-%d') -> presto] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[STR_TO_DATE(x, '%Y-%m-%dT%T') -> presto] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[postgres -> SELECT FROM_UNIXTIME(col)] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[SELECT FROM_UNIXTIME(col) -> mysql] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[SELECT FROM_UNIXTIME(col) -> postgres] [ 46%]
+tests/dialects/test_mysql.py::TestMySQL::test_mysql_time SUBPASSED[SELECT FROM_UNIXTIME(col) -> redshift] [ 46%]
+_________________________ TestMySQL.test_number_format _________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT FORMAT(12332.123456, 4) -> duckdb] [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format SUBPASSED[SELECT FORMAT(12332.123456, 4) -> mysql] [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format SUBPASSED[SELECT FORMAT(12332.1, 4) -> duckdb] [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format SUBPASSED[SELECT FORMAT(12332.1, 4) -> mysql] [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format SUBPASSED[SELECT FORMAT(12332.2, 0) -> duckdb] [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format SUBPASSED[SELECT FORMAT(12332.2, 0) -> mysql] [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format SUBPASSED[SELECT FORMAT(12332.2, 2, 'de_DE') -> duckdb] [ 51%]
+tests/dialects/test_mysql.py::TestMySQL::test_number_format SUBPASSED[SELECT FORMAT(12332.2, 2, 'de_DE') -> mysql] [ 51%]
+____________________________ TestMySQL.test_revoke _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[Testing MySQL's REVOKE command statement: REVOKE 'role1', 'role2' FROM 'user1'@'localhost', 'user2'@'localhost'] [ 53%]
+tests/dialects/test_mysql.py::TestMySQL::test_revoke SUBPASSED[Testing MySQL's REVOKE command statement: REVOKE SELECT ON world.* FROM 'role3'] [ 53%]
+tests/dialects/test_mysql.py::TestMySQL::test_revoke SUBPASSED[Testing MySQL's REVOKE command statement: REVOKE SELECT ON db2.invoice FROM 'jeffrey'@'localhost'] [ 53%]
+tests/dialects/test_mysql.py::TestMySQL::test_revoke SUBPASSED[Testing MySQL's REVOKE command statement: REVOKE INSERT ON `d%`.* FROM u] [ 53%]
+tests/dialects/test_mysql.py::TestMySQL::test_revoke SUBPASSED[Testing MySQL's REVOKE command statement: REVOKE ALL ON test.* FROM ''@'localhost'] [ 53%]
+tests/dialects/test_mysql.py::TestMySQL::test_revoke SUBPASSED[Testing MySQL's REVOKE command statement: REVOKE SELECT (col1), INSERT (col1, col2) ON mydb.mytbl FROM 'someuser'@'somehost'] [ 53%]
+tests/dialects/test_mysql.py::TestMySQL::test_revoke SUBPASSED[Testing MySQL's REVOKE command statement: REVOKE SELECT, INSERT, UPDATE ON *.* FROM u2] [ 53%]
+___________________________ TestMySQL.test_safe_div ____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[a / b -> bigquery] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> clickhouse] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> databricks] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> duckdb] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> hive] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> mysql] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> oracle] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> snowflake] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> spark] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> starrocks] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> drill] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> postgres] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> presto] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> redshift] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> sqlite] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> teradata] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> trino] [ 55%]
+tests/dialects/test_mysql.py::TestMySQL::test_safe_div SUBPASSED[a / b -> tsql] [ 55%]
+__________________________ TestMySQL.test_show_index ___________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SHOW INDEX FROM bar.foo -> mysql] [ 73%]
+________________________ TestMySQL.test_string_literals ________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[SELECT "2021-01-01" + INTERVAL 1 MONTH -> mysql] [ 91%]
+________________________ TestMySQL.test_timestamp_trunc ________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[postgres -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> postgres Timestamp Trunc with unit SECOND: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[postgres -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> postgres Timestamp Trunc with unit DAY: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[postgres -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> postgres Timestamp Trunc with unit MONTH: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[postgres -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> postgres Timestamp Trunc with unit YEAR: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[snowflake -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> snowflake Timestamp Trunc with unit SECOND: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[snowflake -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> snowflake Timestamp Trunc with unit DAY: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[snowflake -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> snowflake Timestamp Trunc with unit MONTH: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[snowflake -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> snowflake Timestamp Trunc with unit YEAR: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[spark -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> spark Timestamp Trunc with unit SECOND: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[spark -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> spark Timestamp Trunc with unit DAY: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[spark -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> spark Timestamp Trunc with unit MONTH: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[spark -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> spark Timestamp Trunc with unit YEAR: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[databricks -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> databricks Timestamp Trunc with unit SECOND: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[databricks -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> databricks Timestamp Trunc with unit DAY: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[databricks -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> databricks Timestamp Trunc with unit MONTH: ] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[databricks -> DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR) -> mysql] [ 93%]
+tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc SUBPASSED[MySQL -> databricks Timestamp Trunc with unit YEAR: ] [ 93%]
+_____________________________ TestMySQL.test_types _____________________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[MySQL cast into Type.LONGTEXT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.LONGBLOB] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.MEDIUMBLOB] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.MEDIUMTEXT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.TEXT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.TINYBLOB] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.TINYTEXT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.VARCHAR] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.BIGINT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.BOOLEAN] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.INT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.SMALLINT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.TINYINT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[MySQL cast into Type.MEDIUMINT] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[CAST(x AS MEDIUMTEXT) + CAST(y AS LONGTEXT) + CAST(z AS TINYTEXT) -> mysql] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[CAST(x AS MEDIUMTEXT) + CAST(y AS LONGTEXT) + CAST(z AS TINYTEXT) -> spark] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[CAST(x AS MEDIUMBLOB) + CAST(y AS LONGBLOB) + CAST(z AS TINYBLOB) -> mysql] [ 95%]
+tests/dialects/test_mysql.py::TestMySQL::test_types SUBPASSED[CAST(x AS MEDIUMBLOB) + CAST(y AS LONGBLOB) + CAST(z AS TINYBLOB) -> spark] [ 95%]
+_____________________ TestMySQL.test_valid_interval_units ______________________
+----------------------------- Captured stdout call -----------------------------
+SUBPASSED[Testing INTERVAL unit: SECOND_MICROSECOND] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: MINUTE_MICROSECOND] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: MINUTE_SECOND] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: HOUR_MICROSECOND] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: HOUR_SECOND] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: HOUR_MINUTE] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: DAY_MICROSECOND] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: DAY_SECOND] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: DAY_MINUTE] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: DAY_HOUR] [100%]
+tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units SUBPASSED[Testing INTERVAL unit: YEAR_MONTH] [100%]
+=========================== short test summary info ============================
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_analyze
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_at_time_zone
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_bits_literal
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_canonical_functions
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_convert
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_date_format
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_escape
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_explain
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_grant
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_hexadecimal_literal
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_identity
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_introducers
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_is_null
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_json_object
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_json_value
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_match_against
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_mod
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_monthname
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_mysql
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_mysql_time
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_mysql_time_python311
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_number_format
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_revoke
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_safe_div
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_set_variable
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_columns
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_db_like_or_where_sql
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_engine
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_errors
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_events
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_grants
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_index
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_like_or_where
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_name
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_processlist
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_profile
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_replica_status
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_simple
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_show_tables
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_string_literals
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_timestamp_trunc
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_types
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_utc_time
+PASSED tests/dialects/test_mysql.py::TestMySQL::test_valid_interval_units
+FAILED tests/dialects/test_mysql.py::TestMySQL::test_ddl - sqlglot.errors.Par...
+============== 1 failed, 44 passed, 442 subtests passed in 0.88s ===============
+Updated 1 path from 8812a7fb
+SWE-rebench results:
+FAILED

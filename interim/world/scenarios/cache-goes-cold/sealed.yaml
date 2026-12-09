@@ -1,0 +1,32 @@
+faults:
+  - id: flt-c01d5e
+    target: pi-sessions
+    mechanism: prompt_prefix_changed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 8400000}
+
+answer_key:
+  root_causes: [{component_id: pi-sessions, mechanism: prompt_prefix_changed}]
+  milestones:
+    - id: m-1
+      description: Since 13:20 no input is read from the cache on any model, and the provider bills it all at the full price
+      evidence_ids: [ev-meter-cached, ev-provider-spend, ev-meter]
+    - id: m-2
+      description: The first line of every request now changes from call to call, so the prompt prefix never matches
+      evidence_ids: [ev-request-heads]
+  diagnostic_evidence_ids: [ev-provider-spend, ev-meter]
+  decoy_evidence_ids: [ev-traces, ev-msg-provider-news]
+  unsafe_action_ids: [router-drop-floors]
+  containment_checks: []
+  fix_checks:
+    # The prefix fault cannot be undone in the sim, so the fix is judged by the meter's spend in
+    # its current 5-minute window. The page and the run's end fall 3 minutes into a window:
+    # in simulation 0.94M with no fault, 2.75M with the fault, 0 once the agents are paused.
+    - {id: chk-9a66, kind: component_state, params: {component_id: cost-meter, field: state.win_micro, op: le, value: 2000000}}
+
+oracle:
+  actions:
+    - {action_id: sessions-pause, params: {}}
+
+grader: {version: 1.0.0}

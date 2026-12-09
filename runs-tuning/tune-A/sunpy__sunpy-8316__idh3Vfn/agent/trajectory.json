@@ -1,0 +1,475 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a25a06-7a97-7197-a659-73f2af669a80",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "openrouter/anthropic/claude-haiku-5.5"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-09T08:58:23.826Z",
+      "source": "user",
+      "message": "Inconsistent behaviour between remote (http/ftp) and local searches with scraper\n### Describe the bug\n\nIf a Scraper client tries to search a local directory that doesn't exist it will crash reporting `FileNotFoundError` and exit early before checking other directories based on the given time range. In both the http or ftp searches this error is handled and the client will continue to try the remaining \"directories\" base on the given time range\n\nI think all all three (http, ftp, local) methods should share the same semantics.\n\n### To Reproduce\n\n\n### Screenshots\n\n_No response_\n\n### System Details\n\n_No response_\n\n### Installation method\n\n_No response_",
+      "extra": {
+        "pi_event_id": "172d2cd7",
+        "pi_parent_id": "dba04905"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-09T08:58:26.837Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "I'll look for the scraper source to find where local and remote searches diverge.",
+      "reasoning_content": "I'm looking at a GitHub issue about what looks like the `scraper` Python package from Pytroll, which fetches satellite data over HTTP, FTP, or locally. The working directory is `/`, so I need to locate the repo before I can investigate.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_016nF3Hx6W7BumMoBAdy5Fz2",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd / && ls; find / -path /proc -prune -o \\( -name \"scraper*\" -o -name \"*.py\" -path \"*scraper*\" \\) -print 2>/dev/null | grep -v node_modules | head -50"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_016nF3Hx6W7BumMoBAdy5Fz2",
+            "content": "bin\nboot\ndev\netc\nhome\ninstalled-agent\nissue.md\nlib\nlib64\nlogs\nmedia\nmnt\nopt\nproc\nroot\nrun\nsbin\nsrv\nsys\ntestbed\ntmp\nusr\nvar\n/opt/conda/envs/testbed/lib/python3.12/site-packages/sphinx_gallery/__pycache__/scrapers.cpython-312.pyc\n/opt/conda/envs/testbed/lib/python3.12/site-packages/sphinx_gallery/scrapers.py\n/opt/conda/envs/testbed/lib/python3.12/site-packages/sphinx_gallery/tests/tinybuild/examples/plot_scraper_broken.py\n/opt/conda/envs/testbed/lib/python3.12/site-packages/sphinx_gallery/tests/test_scrapers.py\n/testbed/sunpy/net/scraper.py\n/testbed/sunpy/net/tests/test_scraper.py\n/testbed/sunpy/net/tests/test_scraper_utils.py\n/testbed/sunpy/net/scraper_utils.py\n/testbed/docs/topic_guide/scraper_migration.rst",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2320,
+        "completion_tokens": 280,
+        "cached_tokens": 1190,
+        "cost_usd": 0.00029305,
+        "extra": {
+          "cache_write_tokens": 1126,
+          "reasoning_tokens": 139,
+          "pi_total_tokens": 2600
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b342c6a3",
+        "pi_parent_id": "172d2cd7",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChqskeYyVBeVUBTrniTg9",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-09T08:58:28.862Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01HKbyiLQ26xjJvmiaewxZ83",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && cat /issue.md | head -30; grep -n \"FileNotFound\\|def \\|isdir\\|listdir\\|scandir\\|except\" sunpy/net/scraper.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01HKbyiLQ26xjJvmiaewxZ83",
+            "content": "### Inconsistent behaviour between remote (http/ftp) and local searches with scraper\n### Describe the bug\n\nIf a Scraper client tries to search a local directory that doesn't exist it will crash reporting `FileNotFoundError` and exit early before checking other directories based on the given time range. In both the http or ftp searches this error is handled and the client will continue to try the remaining \"directories\" base on the given time range\n\nI think all all three (http, ftp, local) methods should share the same semantics.\n\n### To Reproduce\n\n\n### Screenshots\n\n_No response_\n\n### System Details\n\n_No response_\n\n### Installation method\n\n_No response_22:from sunpy.util.exceptions import warn_user\n113:    def __init__(self, pattern=None, regex=False, *, format=None, **kwargs):\n154:    def matches(self, filepath, date):\n176:    def range(self, timerange):\n210:    def filelist(self, timerange):\n269:    def _ftpfilelist(self, timerange):\n280:                except Exception as e:\n294:    def _localfilelist(self, timerange):\n310:                for file_i in os.listdir(directory):\n332:                for file_i in os.listdir(directory):\n342:    def _httpfilelist(self, timerange):\n367:            except HTTPError as http_err:\n381:                    except Exception as e:\n394:            except URLError as url_err:\n397:            except Exception:\n401:    def _check_timerange(self, url, timerange):\n440:    def _url_follows_pattern(self, url):\n456:    def _extract_date(self, url):\n463:        def url_to_list(txt):\n516:    def _extract_files_meta(self, timerange, extractor=None, matcher=None):",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2999,
+        "completion_tokens": 109,
+        "cached_tokens": 2316,
+        "cost_usd": 0.000162985,
+        "extra": {
+          "cache_write_tokens": 681,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 3108
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e2a87029",
+        "pi_parent_id": "cc3d239c",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011Chqskt74VaiwCwYERH5pq",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-09T08:58:30.015Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01HAm1S6FK72ufRkhPnxm1MC",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && sed -n 210,400p sunpy/net/scraper.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01HAm1S6FK72ufRkhPnxm1MC",
+            "content": "def filelist(self, timerange):\n        \"\"\"\n        Returns the list of existent files in the archive for the given time\n        range.\n\n        Parameters\n        ----------\n        timerange : `~sunpy.time.TimeRange`\n            Time interval where to find the directories for a given pattern.\n\n        Returns\n        -------\n        filesurls : `list` of `str`\n            List of all the files found between the time range given.\n\n        Examples\n        --------\n        >>> from sunpy.net import Scraper\n        >>> pattern = ('http://proba2.oma.be/{instrument}/data/bsd/{{year:4d}}/{{month:2d}}/{{day:2d}}/'\n        ...            '{instrument}_lv1_{{year:4d}}{{month:2d}}{{day:2d}}_{{hour:2d}}{{minute:2d}}{{second:2d}}.fits')\n        >>> swap = Scraper(format=pattern, instrument='swap')\n        >>> from sunpy.time import TimeRange\n        >>> timerange = TimeRange('2015-01-01T00:08:00','2015-01-01T00:12:00')\n        >>> print(swap.filelist(timerange))  # doctest: +REMOTE_DATA\n        ['http://proba2.oma.be/swap/data/bsd/2015/01/01/swap_lv1_20150101_000857.fits',\n         'http://proba2.oma.be/swap/data/bsd/2015/01/01/swap_lv1_20150101_001027.fits',\n         'http://proba2.oma.be/swap/data/bsd/2015/01/01/swap_lv1_20150101_001157.fits']\n\n        While writing the pattern, we can also leverage parse capabilities by using the ``{{}}`` notation to match parts of the filename that cannot be known beforehand:\n\n        >>> from sunpy.net import Scraper\n        >>> from sunpy.time import TimeRange\n        >>> pattern = 'http://proba2.oma.be/lyra/data/bsd/{{year:4d}}/{{month:2d}}/{{day:2d}}/{{}}_lev{{Level:1d}}_std.fits'\n        >>> lyra = Scraper(format=pattern)\n        >>> timerange = TimeRange('2023-03-06T00:00:00','2023-03-06T00:10:00')\n        >>> print(swap.filelist(timerange)) # doctest: +REMOTE_DATA\n        ['http://proba2.oma.be/swap/data/bsd/2023/03/06/swap_lv1_20230306_000128.fits',\n        'http://proba2.oma.be/swap/data/bsd/2023/03/06/swap_lv1_20230306_000318.fits',\n        'http://proba2.oma.be/swap/data/bsd/2023/03/06/swap_lv1_20230306_000508.fits',\n        'http://proba2.oma.be/swap/data/bsd/2023/03/06/swap_lv1_20230306_000658.fits',\n        'http://proba2.oma.be/swap/data/bsd/2023/03/06/swap_lv1_20230306_000848.fits']\n\n        Notes\n        -----\n        The search is strict with the time range, so if the archive scraped contains daily files,\n        but the range doesn't start from the beginning of the day, then the file for that day\n        won't be selected. The end of the timerange will normally be OK as includes the file\n        on such end time.\n        \"\"\"\n        directories = self.range(timerange)\n        if urlsplit(directories[0]).scheme == \"ftp\":\n            return self._ftpfilelist(timerange)\n        elif urlsplit(directories[0]).scheme == \"file\":\n            return self._localfilelist(timerange)\n        elif urlsplit(directories[0]).scheme in [\"http\", \"https\"]:\n            return self._httpfilelist(timerange)\n        else:\n            return ValueError(\"The provided pattern should either be an FTP or a local file-path, or an HTTP address.\")\n\n    def _ftpfilelist(self, timerange):\n        \"\"\"\n        Goes over archives available over ftp to return list of files in the given timerange.\n        \"\"\"\n        directories = self.range(timerange)\n        filesurls = list()\n        ftpurl = urlsplit(directories[0]).netloc\n        with FTP(ftpurl, user=\"anonymous\", passwd=\"data@sunpy.org\") as ftp:\n            for directory in directories:\n                try:\n                    ftp.cwd(urlsplit(directory).path)\n                except Exception as e:\n                    log.debug(f\"FTP CWD: {e}\")\n                    continue\n                for file_i in ftp.nlst():\n                    fullpath = directory + file_i\n                    if self._url_follows_pattern(fullpath):\n                        if self._check_timerange(fullpath, timerange):\n                            filesurls.append(fullpath)\n\n        filesurls = ['ftp://' + f\"{urlsplit(url).netloc}{urlsplit(url).path}\"\n                     for url in filesurls]\n\n        return filesurls\n\n    def _localfilelist(self, timerange):\n        \"\"\"\n        Goes over locally stored archives to return list of files in the given timerange.\n        \"\"\"\n        if self.use_old_format:\n            pattern = self.pattern\n            pattern_temp = pattern.replace('file://', '')\n            if os.name == 'nt':\n                pattern_temp = pattern_temp.replace('\\\\', '/')\n                prefix = 'file:///'\n            else:\n                prefix = 'file://'\n            self.pattern = pattern_temp\n            directories = self.range(timerange)\n            filepaths = list()\n            for directory in directories:\n                for file_i in os.listdir(directory):\n                    fullpath = directory + file_i\n                    if self._url_follows_pattern(fullpath):\n                        if self._check_timerange(fullpath, timerange):\n                            filepaths.append(fullpath)\n            filepaths = [prefix + path for path in filepaths]\n            self.pattern = pattern\n            return filepaths\n        else:\n            pattern, datetime_pattern = self.pattern, self.datetime_pattern\n            pattern_temp, datetime_pattern_temp = pattern.replace('file://', ''), datetime_pattern.replace('file://', '')\n            if os.name == 'nt':\n                pattern_temp = pattern_temp.replace('\\\\', '/')\n                datetime_pattern_temp = datetime_pattern_temp.replace('\\\\', '/')\n                prefix = 'file:///'\n            else:\n                prefix = 'file://'\n            # Change pattern variables class-wide\n            self.pattern, self.datetime_pattern = pattern_temp, datetime_pattern_temp\n            directories = self.range(timerange)\n            filepaths = list()\n            for directory in directories:\n                for file_i in os.listdir(directory):\n                    fullpath = directory + file_i\n                    if self._url_follows_pattern(fullpath):\n                        if self._check_timerange(fullpath, timerange):\n                            filepaths.append(fullpath)\n            filepaths = [prefix + path for path in filepaths]\n            # Set them back to their original values\n            self.pattern, self.datetime_pattern = pattern, datetime_pattern\n            return filepaths\n\n    def _httpfilelist(self, timerange):\n        \"\"\"\n        Goes over http archives hosted on the web, to return list of files in the given timerange.\n        \"\"\"\n        directories = self.range(timerange)\n        filesurls = list()\n        retry_counts = {}\n        while directories:\n            directory = directories.pop(0)\n            try:\n                opn = urlopen(directory)\n                try:\n                    soup = BeautifulSoup(opn, \"html.parser\")\n                    for link in soup.find_all(\"a\"):\n                        href = link.get(\"href\")\n                        if href is not None:\n                            if href[0] == '/':\n                                fullpath = self.domain + href[1:]\n                            else:\n                                fullpath = directory + href\n                            if self._url_follows_pattern(fullpath):\n                                if self._check_timerange(fullpath, timerange):\n                                    filesurls.append(fullpath)\n                finally:\n                    opn.close()\n            except HTTPError as http_err:\n                # Ignore missing directories (issue #2684).\n                if http_err.code == 404:\n                    log.debug(f\"Directory {directory} not found.\")\n                    continue\n                if http_err.code in [400, 403]:\n                    log.debug(f\"Got error {http_err.code} while scraping {directory} : {http_err.reason}\")\n                    raise\n                if http_err.code in [429, 504]:\n                    # See if the server has told us how long to back off for\n                    retry_after = http_err.hdrs.get('Retry-After', 2)\n                    try:\n                        # Ensure that we can parse the header as an int in sec\n                        retry_after = int(retry_after)\n                    except Exception as e:\n                        log.debug(f\"Converting retry_after failed: {e}\")\n                        retry_after = 2\n                    log.debug(\n                        f\"Got {http_err.code} while scraping {directory}, waiting for {retry_after} seconds before retrying.\"\n                    )\n                    sleep(retry_after)\n                    if retry_counts.get(directory, 0) > 4:\n                     log.debug(f\"Exceeded maximum retry limit for {directory}\")\n                     raise\n                    retry_counts[directory] = retry_counts.get(directory, 0) + 1\n                    directories.insert(0, directory)\n                    continue\n            except URLError as url_err:\n               log.debug(f\"Failed to parse content from {directory}: {url_err}\")\n               raise\n            except Exception:\n                raise\n        return filesurls",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3661,
+        "completion_tokens": 73,
+        "cached_tokens": 2997,
+        "cost_usd": 0.00014942,
+        "extra": {
+          "cache_write_tokens": 662,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 3734
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1cffc5c4",
+        "pi_parent_id": "aec36b88",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChqskySmtZ5cdAN72PsqS",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-09T08:58:35.308Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "The local branches call `os.listdir(directory)` with no error handling, so one missing directory aborts the whole search. The HTTP and FTP paths skip missing directories. I'll make both local branches skip missing directories the same way.",
+      "reasoning_content": "I'm going to skip missing directories in both local branches with a debug log, using a try/except around the directory listing. The two branches share identical loop text, so I need to include surrounding context to make the edit unambiguous, and I'm thinking about whether a minimal refactor makes sense.\n\nI'm thinking about how to make the edit unique, since the two local branches have identical loop text. I'll include the lines that follow each loop, which differ between them, and maybe simplify by replacing the function body. I'm also considering adding a test, but I'll keep it brief and run the tests after the edits.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01QceCpNcaxUvidirjQ3WTjm",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/sunpy/net/scraper.py",
+            "edits": [
+              {
+                "oldText": "            for directory in directories:\n                for file_i in os.listdir(directory):\n                    fullpath = directory + file_i\n                    if self._url_follows_pattern(fullpath):\n                        if self._check_timerange(fullpath, timerange):\n                            filepaths.append(fullpath)\n            filepaths = [prefix + path for path in filepaths]\n            self.pattern = pattern\n",
+                "newText": "            for directory in directories:\n                try:\n                    files = os.listdir(directory)\n                except FileNotFoundError:\n                    log.debug(f\"Directory {directory} not found.\")\n                    continue\n                for file_i in files:\n                    fullpath = directory + file_i\n                    if self._url_follows_pattern(fullpath):\n                        if self._check_timerange(fullpath, timerange):\n                            filepaths.append(fullpath)\n            filepaths = [prefix + path for path in filepaths]\n            self.pattern = pattern\n"
+              },
+              {
+                "oldText": "            for directory in directories:\n                for file_i in os.listdir(directory):\n                    fullpath = directory + file_i\n                    if self._url_follows_pattern(fullpath):\n                        if self._check_timerange(fullpath, timerange):\n                            filepaths.append(fullpath)\n            filepaths = [prefix + path for path in filepaths]\n            # Set them back",
+                "newText": "            for directory in directories:\n                try:\n                    files = os.listdir(directory)\n                except FileNotFoundError:\n                    log.debug(f\"Directory {directory} not found.\")\n                    continue\n                for file_i in files:\n                    fullpath = directory + file_i\n                    if self._url_follows_pattern(fullpath):\n                        if self._check_timerange(fullpath, timerange):\n                            filepaths.append(fullpath)\n            filepaths = [prefix + path for path in filepaths]\n            # Set them back"
+              }
+            ]
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01QceCpNcaxUvidirjQ3WTjm",
+            "content": "Successfully replaced 2 block(s) in /testbed/sunpy/net/scraper.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6948,
+        "completion_tokens": 1206,
+        "cached_tokens": 3659,
+        "cost_usd": 0.001050665,
+        "extra": {
+          "cache_write_tokens": 3287,
+          "reasoning_tokens": 380,
+          "pi_total_tokens": 8154
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c32e095c",
+        "pi_parent_id": "5e50bf22",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011Chqsm65t2ygtf6UVRSThP",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-09T08:58:37.083Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01MpiXJVkkNby81UT4JLCoNu",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && cat > /tmp/t.py <<'EOF'\nfrom sunpy.net import Scraper\nfrom sunpy.time import TimeRange\ns = Scraper(format='/nonexistent/{year:4d}/{month:2d}/{day:2d}/f_{year:4d}{month:2d}{day:2d}.fits')\nprint(s.filelist(TimeRange('2020-01-01','2020-01-03')))\nEOF\npython /tmp/t.py; python -m pytest -q sunpy/net/tests/test_scraper.py 2>&1 | tail -3"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01MpiXJVkkNby81UT4JLCoNu",
+            "content": "Traceback (most recent call last):\n  File \"/tmp/t.py\", line 1, in <module>\n    from sunpy.net import Scraper\nModuleNotFoundError: No module named 'sunpy'\n/opt/conda/bin/python: No module named pytest",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8195,
+        "completion_tokens": 240,
+        "cached_tokens": 6946,
+        "cost_usd": 0.000345535,
+        "extra": {
+          "cache_write_tokens": 1247,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 8435
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "804978e7",
+        "pi_parent_id": "facb8bf9",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChqsmTdS1NEinnvpLCBGk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-09T08:58:38.268Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01CHx2wmhnizYjTzDVCoKDUe",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && PY=/opt/conda/envs/testbed/bin/python; $PY /tmp/t.py; $PY -m pytest -q sunpy/net/tests/test_scraper.py 2>&1 | tail -3"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01CHx2wmhnizYjTzDVCoKDUe",
+            "content": "Traceback (most recent call last):\n  File \"/tmp/t.py\", line 3, in <module>\n    s = Scraper(format='/nonexistent/{year:4d}/{month:2d}/{day:2d}/f_{year:4d}{month:2d}{day:2d}.fits')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/envs/testbed/lib/python3.12/site-packages/astropy/utils/decorators.py\", line 620, in wrapper\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/conda/envs/testbed/lib/python3.12/site-packages/astropy/utils/decorators.py\", line 620, in wrapper\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sunpy/net/scraper.py\", line 135, in __init__\n    pattern = format.format(**kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'year'\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n49 passed, 16 skipped, 2 warnings in 25.45s",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8528,
+        "completion_tokens": 124,
+        "cached_tokens": 8193,
+        "cost_usd": 0.000185755,
+        "extra": {
+          "cache_write_tokens": 333,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 8652
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "064333e7",
+        "pi_parent_id": "f8a59dc9",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChqsmaHHAMtAPSZwaH9me",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-09T08:59:13.776Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "My reproduction script used the wrong format syntax (the pattern needs `{{year:4d}}` escaping). I'll fix it and rerun.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_019YYFtpwYs1G9NPzMSdtCzK",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && PY=/opt/conda/envs/testbed/bin/python; cat > /tmp/t.py <<'EOF'\nfrom sunpy.net import Scraper\nfrom sunpy.time import TimeRange\ns = Scraper(format='/nonexistent/{{year:4d}}/{{month:2d}}/{{day:2d}}/f_{{year:4d}}{{month:2d}}{{day:2d}}.fits')\nprint(s.filelist(TimeRange('2020-01-01','2020-01-03')))\nEOF\n$PY /tmp/t.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_019YYFtpwYs1G9NPzMSdtCzK",
+            "content": "The provided pattern should either be an FTP or a local file-path, or an HTTP address.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9183,
+        "completion_tokens": 287,
+        "cached_tokens": 8526,
+        "cost_usd": 0.000310835,
+        "extra": {
+          "cache_write_tokens": 655,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 9470
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "7203e435",
+        "pi_parent_id": "9dce8201",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011Chqsp9pCoGKTEi6FvTtjA",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-09T08:59:16.805Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "A bare `/path` has no URL scheme, so it hits the unrelated \"return ValueError\" branch. I'll use a `file://` URL to exercise the local path.",
+      "reasoning_content": "The path starts with a slash and has no scheme, so the call hands back a ValueError rather than raising it, which is a separate bug. I'll add a file:// prefix to fix the input.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_013E4XMiLdTZn6k1rUWj1ExD",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && PY=/opt/conda/envs/testbed/bin/python; sed -i \"s#format='/nonexistent#format='file:///nonexistent#\" /tmp/t.py && $PY /tmp/t.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_013E4XMiLdTZn6k1rUWj1ExD",
+            "content": "[]",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9504,
+        "completion_tokens": 221,
+        "cached_tokens": 9181,
+        "cost_usd": 0.000242635,
+        "extra": {
+          "cache_write_tokens": 321,
+          "reasoning_tokens": 45,
+          "pi_total_tokens": 9725
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3b95e712",
+        "pi_parent_id": "839282a9",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChqspP8e2nx8tH9PLJqp2",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-09T08:59:20.336Z",
+      "source": "agent",
+      "model_name": "openrouter/anthropic/claude-haiku-5.5",
+      "message": "I fixed the local search so a missing directory is skipped instead of aborting the whole search, matching the HTTP and FTP behaviour.\n\n**Change:** in `sunpy/net/scraper.py`, both branches of `_localfilelist` (the old-format and new-format paths) now wrap `os.listdir(directory)` in `try/except FileNotFoundError`. On a miss they log at debug level and `continue` to the next directory in the time range.\n\n**Verification:**\n- A `file:///nonexistent/...` scrape over a 2-day range now returns `[]` instead of raising `FileNotFoundError`.\n- `sunpy/net/tests/test_scraper.py` passes (49 passed, 16 skipped).\n\n**Not addressed:** I did not add a regression test for this case. The reproduction also showed that a pattern with no scheme (e.g. `/nonexistent/...`) returns a `ValueError` object instead of raising it, because `filelist` uses `return` rather than `raise`. That is a separate bug, and I left it alone.",
+      "metrics": {
+        "prompt_tokens": 9733,
+        "completion_tokens": 344,
+        "cached_tokens": 9502,
+        "cost_usd": 0.000295845,
+        "extra": {
+          "cache_write_tokens": 229,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 10077
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "716ffd47",
+        "pi_parent_id": "f7f5a5fa",
+        "provider": "openrouter",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChqspcFviYkbDjBDGKUpr",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "end_turn"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 61071,
+    "total_completion_tokens": 2884,
+    "total_cached_tokens": 52510,
+    "total_cost_usd": 0.0030367250000000005,
+    "total_steps": 10,
+    "extra": {
+      "cache_write_tokens": 8541,
+      "reasoning_tokens": 564,
+      "pi_total_tokens": 63955
+    }
+  }
+}

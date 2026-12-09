@@ -1,0 +1,234 @@
+Inference credentials: 1 mappings across 1 trials
+pi / openrouter (1 trials): OPENROUTER_API_KEY → OPENROUTER_API_KEY; base URL=https://openrouter.ai/api/v1 (best guess; not injected); API format=Agent/SDK default (unknown)
+Skipping image OS validation for hb__359660e5c6073c0f503c848ff6f9583f: docker inspect returned 1
+Trial getmoto__moto-9727__aUsP3PG failed: Docker compose command failed for environment getmoto__moto-9727. Command: docker compose --project-name getmoto__moto-9727__ausp3pg__env --project-directory /home/samuel/.cache/harbor/tasks/packages/swe-rebench/getmoto__moto-9727/3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4/environment -f /tmp/tmpc3ub6gtf/getmoto__moto-9727__aUsP3PG__env-docker-compose-resources.json -f /home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpztk34m1x/docker-compose-environment.json -f /tmp/tmp23w4loig/docker-compose-mounts.json up --detach --wait. Return code: 1. Stdout:  Image getmoto__moto-9727__ausp3pg__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 792B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 282B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9
+#5 resolve docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] RUN (curl -fsSL "https://astral.sh/uv/0.7.13/install.sh" 2>/dev/null || wget -qO- "https://astral.sh/uv/0.7.13/install.sh") | UV_INSTALL_DIR=/usr/local/bin sh
+#6 CACHED
+
+#7 [3/3] RUN mkdir -p /logs
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb
+#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb done
+#8 exporting config sha256:ff5cc70161d915fb9d130b462cc7129fc3334f12bbaf06c77c7810196f416f44 done
+#8 exporting attestation manifest sha256:3eaa64e3ed5e666976365165a8b9ac724c198c41835044f7e53dcc130e012855 done
+#8 exporting manifest list sha256:dfc47f32f08d92e659e821f2737aa3be3f79822071c5bfa39bb8199e8a2d7993 done
+#8 naming to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done
+#8 unpacking to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done
+#8 DONE 0.1s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image getmoto__moto-9727__ausp3pg__env-main Built 
+ Network getmoto__moto-9727__ausp3pg__env_default Creating 
+ Network getmoto__moto-9727__ausp3pg__env_default Creating 
+ Network getmoto__moto-9727__ausp3pg__env_default Error Error response from daemon: all predefined address pools have been fully subnetted
+ network:default failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted 
+ Container getmoto__moto-9727__ausp3pg__env-main-1 Creating 
+failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted
+. Stderr: None. 
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment getmoto__moto-9727. Command: docker compose --project-name getmoto__moto-9727__ausp3pg__env --project-directory /home/samuel/.cache/harbor/tasks/packages/swe-rebench/getmoto__moto-9727/3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4/environment -f /tmp/tmpc3ub6gtf/getmoto__moto-9727__aUsP3PG__env-docker-compose-resources.json -f /home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpztk34m1x/docker-compose-environment.json -f /tmp/tmp23w4loig/docker-compose-mounts.json cp main:/logs/agent/. /home/samuel/trp2-technical-challenges/week1/runs-tuning/smoke-B-moto-9727-r2/getmoto__moto-9727__aUsP3PG/agent. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download logs to runs-tuning/smoke-B-moto-9727-r2/getmoto__moto-9727__aUsP3PG/agent: Could not resolve container for compose service 'main' in project 'getmoto__moto-9727__ausp3pg__env'.
+Traceback (most recent call last):
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "/home/samuel/.local/share/uv/python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1134, in start
+    await self._run_docker_compose_command(["up", *runtime.up_args])
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment getmoto__moto-9727. Command: docker compose --project-name getmoto__moto-9727__ausp3pg__env --project-directory /home/samuel/.cache/harbor/tasks/packages/swe-rebench/getmoto__moto-9727/3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4/environment -f /tmp/tmpc3ub6gtf/getmoto__moto-9727__aUsP3PG__env-docker-compose-resources.json -f /home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpztk34m1x/docker-compose-environment.json -f /tmp/tmp23w4loig/docker-compose-mounts.json up --detach --wait. Return code: 1. Stdout:  Image getmoto__moto-9727__ausp3pg__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 792B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 282B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9
+#5 resolve docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] RUN (curl -fsSL "https://astral.sh/uv/0.7.13/install.sh" 2>/dev/null || wget -qO- "https://astral.sh/uv/0.7.13/install.sh") | UV_INSTALL_DIR=/usr/local/bin sh
+#6 CACHED
+
+#7 [3/3] RUN mkdir -p /logs
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb
+#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb done
+#8 exporting config sha256:ff5cc70161d915fb9d130b462cc7129fc3334f12bbaf06c77c7810196f416f44 done
+#8 exporting attestation manifest sha256:3eaa64e3ed5e666976365165a8b9ac724c198c41835044f7e53dcc130e012855 done
+#8 exporting manifest list sha256:dfc47f32f08d92e659e821f2737aa3be3f79822071c5bfa39bb8199e8a2d7993 done
+#8 naming to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done
+#8 unpacking to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done
+#8 DONE 0.1s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image getmoto__moto-9727__ausp3pg__env-main Built 
+ Network getmoto__moto-9727__ausp3pg__env_default Creating 
+ Network getmoto__moto-9727__ausp3pg__env_default Creating 
+ Network getmoto__moto-9727__ausp3pg__env_default Error Error response from daemon: all predefined address pools have been fully subnetted
+ network:default failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted 
+ Container getmoto__moto-9727__ausp3pg__env-main-1 Creating 
+failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 855, in _download_role_logs
+    await self.agent_environment.download_dir(
+    ...<2 lines>...
+    )
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1352, in download_dir
+    await self._platform.download_dir(source_dir, target_dir)
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 304, in download_dir
+    await self._download_via_engine_cp(f"{source_dir}/.", target_dir, service)
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Could not resolve container for compose service 'main' in project 'getmoto__moto-9727__ausp3pg__env'.
+Collecting main service artifacts
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment getmoto__moto-9727. Command: docker compose --project-name getmoto__moto-9727__ausp3pg__env --project-directory /home/samuel/.cache/harbor/tasks/packages/swe-rebench/getmoto__moto-9727/3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4/environment -f /tmp/tmpc3ub6gtf/getmoto__moto-9727__aUsP3PG__env-docker-compose-resources.json -f /home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpztk34m1x/docker-compose-environment.json -f /tmp/tmp23w4loig/docker-compose-mounts.json cp main:/logs/artifacts /home/samuel/trp2-technical-challenges/week1/runs-tuning/smoke-B-moto-9727-r2/getmoto__moto-9727__aUsP3PG/artifacts/logs/artifacts. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download artifact '/logs/artifacts' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 614, in run
+    await self._prepare()
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 657, in _prepare
+    await self._setup_agent_environment()
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 1895, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py", line 1901, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "/home/samuel/.local/share/uv/python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1134, in start
+    await self._run_docker_compose_command(["up", *runtime.up_args])
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 808, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment getmoto__moto-9727. Command: docker compose --project-name getmoto__moto-9727__ausp3pg__env --project-directory /home/samuel/.cache/harbor/tasks/packages/swe-rebench/getmoto__moto-9727/3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4/environment -f /tmp/tmpc3ub6gtf/getmoto__moto-9727__aUsP3PG__env-docker-compose-resources.json -f /home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpztk34m1x/docker-compose-environment.json -f /tmp/tmp23w4loig/docker-compose-mounts.json up --detach --wait. Return code: 1. Stdout:  Image getmoto__moto-9727__ausp3pg__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 792B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 282B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9
+#5 resolve docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] RUN (curl -fsSL "https://astral.sh/uv/0.7.13/install.sh" 2>/dev/null || wget -qO- "https://astral.sh/uv/0.7.13/install.sh") | UV_INSTALL_DIR=/usr/local/bin sh
+#6 CACHED
+
+#7 [3/3] RUN mkdir -p /logs
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb
+#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb done
+#8 exporting config sha256:ff5cc70161d915fb9d130b462cc7129fc3334f12bbaf06c77c7810196f416f44 done
+#8 exporting attestation manifest sha256:3eaa64e3ed5e666976365165a8b9ac724c198c41835044f7e53dcc130e012855 done
+#8 exporting manifest list sha256:dfc47f32f08d92e659e821f2737aa3be3f79822071c5bfa39bb8199e8a2d7993 done
+#8 naming to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done
+#8 unpacking to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done
+#8 DONE 0.1s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image getmoto__moto-9727__ausp3pg__env-main Built 
+ Network getmoto__moto-9727__ausp3pg__env_default Creating 
+ Network getmoto__moto-9727__ausp3pg__env_default Creating 
+ Network getmoto__moto-9727__ausp3pg__env_default Error Error response from daemon: all predefined address pools have been fully subnetted
+ network:default failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted 
+ Container getmoto__moto-9727__ausp3pg__env-main-1 Creating 
+failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/artifact_handler.py", line 359, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1363, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1348, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 278, in download_file
+    await self._download_via_engine_cp(source_path, target_path, service)
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Could not resolve container for compose service 'main' in project 'getmoto__moto-9727__ausp3pg__env'.
+Not retrying trial because the maximum number of retries has been reached

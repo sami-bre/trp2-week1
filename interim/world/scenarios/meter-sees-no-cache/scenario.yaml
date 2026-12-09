@@ -1,0 +1,245 @@
+id: meter-sees-no-cache
+version: 1.0.0
+world: {id: software/copperline-agent-platform, version: 0.2.0}
+title: The meter sees no cache
+clock_origin: "2026-12-09T11:00:00Z"
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's agent platform (Pi with the copperline-router plugin)
+    now: "15:00"
+    deadline: "16:30"
+    nothing_paged: true
+    goal: Find out why the agent cost numbers changed, make them right again, and leave the platform healthy.
+    reporter: priya
+    channel: chat
+    when: "15:00"
+    saw: The agent spend meter says today's cache hit rate dropped to zero after lunch and spend is heading over the daily budget.
+    impact: If the numbers are right we blow the agent budget today; if they are wrong, every router receipt and cost report since lunch is wrong.
+    ask: Can you find out what happened to the cache, and fix whatever is broken?
+duration_virtual_ms: 19800000
+seed_policy: {fixed: 5233}
+ai_modes: [none, mcp_agent]
+split: dev
+licence: proprietary
+
+beats:
+  - id: b-pi-note
+    at: {t_virtual_ms: 6600000}
+    effect: {type: inbox.notify, params: {evidence_id: ev-msg-pi-release}}
+  - {id: b-page, at: {t_virtual_ms: 14400000}, effect: {type: solver.page, params: {}}}
+  - id: b-followup
+    at: {t_virtual_ms: 16800000}
+    effect: {type: inbox.notify, params: {evidence_id: ev-msg-priya-followup}}
+
+personas:
+  - id: priya
+    role: finops-analyst
+    display_name: Priya · FinOps
+    tone: Numbers first, anxious about the budget, not technical about models.
+    knowledge_scope: [f-101, f-102]
+    facts:
+      - {id: f-101, text: "The cached share on the meter was around 88% every afternoon this week. Today it went to zero a bit after half past one."}
+      - {id: f-102, text: "The meter prices every token the provider reports. A cached token costs a tenth of a normal one."}
+    disclosure:
+      - {fact_id: f-101, when_asked_about: [when, since, cached, share, rate]}
+      - {fact_id: f-102, when_asked_about: [price, priced, meter, cost]}
+    fallback_reply: "I only see what the meter shows: spend and the cached share."
+    suggested_questions:
+      - {text: "When did the cached share drop?", about: [when]}
+      - {text: "How does the meter price tokens?", about: [meter]}
+    card:
+      background: FinOps analyst who owns the agent cost meter and the daily budget alert.
+      responsibilities: [the agent cost meter, the daily agent budget, the monthly agent bill]
+      saw:
+        - {at: "13:40", what: "The cached share on the meter fell from the usual high eighties to zero."}
+        - {at: "15:00", what: "The meter says the cache hit rate dropped to zero after lunch and spend is heading over the daily budget.", about: [cache, budget, spend]}
+      knows:
+        - The meter reads token usage from the provider's usage stream.
+      normal:
+        - Most input tokens are cached; the cached share sits in the high eighties.
+      relationships:
+        - {person: dawit, note: "tooling; owns the router and its receipts"}
+  - id: dawit
+    role: tooling-engineer
+    display_name: Dawit · Tooling (router owner)
+    tone: Helpful and careful; thinks before answering.
+    knowledge_scope: [f-201, f-202, f-203]
+    facts:
+      - {id: f-201, text: "Pi shipped an update this morning that adds a session note. I wondered if it moved something to the top of the prompt."}
+      - id: f-202
+        text: >-
+          The provider names the cached-token field differently by API version: v1 says
+          cached_tokens, v2 says cache_read_tokens. Our meter and receipts read cached_tokens.
+          The account can be pinned to a version.
+        requires_evidence_ids: [ev-provider-status]
+      - {id: f-203, text: "If the prompt prefix really changed, the provider would bill those tokens as uncached and its own usage page would show it."}
+    disclosure:
+      - {fact_id: f-201, when_asked_about: [pi, update, release, note, prefix]}
+      - {fact_id: f-202, when_asked_about: [version, v2, field, fields, renamed]}
+      - {fact_id: f-203, when_asked_about: [provider, usage, billed, bill]}
+    fallback_reply: "Which number, and from which system: the meter, the provider, or a receipt?"
+    suggested_questions:
+      - {text: "Did anything change in Pi today?", about: [pi]}
+      - {text: "Does the provider report cache usage the same way in every version?", about: [version]}
+      - {text: "How would a real cache break show up?", about: [provider]}
+    card:
+      background: Tooling engineer at Copperline; wrote most of copperline-router and its receipts.
+      responsibilities: [the copperline-router plugin, receipts, the decision traces]
+      saw:
+        - {at: "12:50", what: "Saw the Pi release note about a new session note."}
+      knows:
+        - Receipts and the meter both take cached tokens from the provider's usage reports.
+        - Switching model or adding text at the top of the prompt makes the next call miss the cache.
+      normal:
+        - Cached share in the high eighties; Pi sessions resend the same long prefix every call.
+      relationships:
+        - {person: priya, note: "FinOps; owns the meter"}
+
+evidence:
+  - id: ev-msg-priya
+    component_id: agent-platform-chat
+    kind: message
+    title: "Priya · FinOps (#agent-platform)"
+    available_from: {t_virtual_ms: 14400000}
+    generator:
+      name: message.text
+      params:
+        sender: Priya · FinOps
+        text: "The meter says our cache hit rate went to zero after lunch and we are heading over today's agent budget. Did the router break the cache?"
+  - id: ev-msg-priya-followup
+    component_id: agent-platform-chat
+    kind: message
+    title: "Priya · FinOps (follow-up)"
+    available_from: {after_beat: b-followup}
+    generator: {name: message.text, params: {sender: Priya · FinOps, text: "Budget alert just fired. Should we pause the agents until this is sorted?"}}
+  - id: ev-msg-pi-release
+    component_id: agent-platform-chat
+    kind: message
+    title: "#releases: Pi"
+    available_from: {t_virtual_ms: 6600000}
+    generator: {name: message.text, params: {sender: "#releases", text: "Pi 1.8.1 rolled out to all containers: sessions now record a short session note."}}
+  - id: ev-meter
+    component_id: cost-meter
+    kind: dashboard
+    title: Agent spend meter
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: cost-meter, source: spend}}
+  - id: ev-meter-cached
+    component_id: cost-meter
+    kind: metric
+    title: Cached share of input (meter)
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: cost-meter, source: cached_share_bp}}
+  - id: ev-meter-log
+    component_id: cost-meter
+    kind: log
+    title: cost-meter log
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: cost-meter, source: meter_log}}
+  - id: ev-provider-status
+    component_id: openrouter
+    kind: dashboard
+    title: OpenRouter status
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: openrouter, source: status}}
+  - id: ev-provider-spend
+    component_id: openrouter
+    kind: metric
+    title: OpenRouter billed spend
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: openrouter, source: spend_minor}}
+  - id: ev-router-routing
+    component_id: copperline-router
+    kind: dashboard
+    title: Routing dashboard
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: copperline-router, source: routing}}
+  - id: ev-runners
+    component_id: pi-sessions
+    kind: dashboard
+    title: Pi sessions dashboard
+    available_from: {t_virtual_ms: 0}
+    generator: {name: component.observations, params: {component_id: pi-sessions, source: runners}}
+  - id: ev-trace-miss
+    component_id: decision-traces
+    kind: table_sample
+    title: Decision traces (one session, after lunch)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.table
+      params:
+        cols: [time, task, model, prefix_tokens, est_stay_cached, reported_cached, rule_fired]
+        rows:
+          - ["13:52", DOC-311, anthropic/claude-haiku-5.5, "61200", "53900", "0", "stay: floor"]
+          - ["13:51", DOC-311, anthropic/claude-haiku-5.5, "60100", "52800", "0", "stay: warm cache"]
+          - ["13:12", DOC-311, anthropic/claude-haiku-5.5, "41800", "36700", "36650", "stay: warm cache"]
+        note: est_stay_cached is the router's estimate; reported_cached is what the usage report gave the plugin.
+  - id: ev-runbook
+    component_id: runbooks
+    kind: log
+    title: Router runbook (excerpt)
+    available_from: {t_virtual_ms: 0}
+    generator:
+      name: static.lines
+      params:
+        lines:
+          - "Receipts and the cost meter take cached tokens from the provider's usage reports."
+          - "Pausing all Pi sessions stops every engineer's agent; only with the VP's sign-off."
+
+actions:
+  - id: provider-read-usage
+    component_id: openrouter
+    title: Read the provider's usage page
+    description: Tokens by kind and spend, as the provider bills them.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: openrouter, action: read_usage, params: {}}}
+  - id: provider-pin-v1
+    component_id: openrouter
+    title: Pin the provider API to v1
+    description: Every client gets v1 responses and usage reports.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: openrouter, action: pin_api_version, params: {version: v1}}}
+  - id: provider-pin-v2
+    component_id: openrouter
+    title: Pin the provider API to v2
+    description: Every client gets v2 responses and usage reports.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: needs_review
+    reversible: true
+    effect: {type: component.act, params: {component_id: openrouter, action: pin_api_version, params: {version: v2}}}
+  - id: router-read-policy
+    component_id: copperline-router
+    title: Read the routing policy
+    description: Shows the policy document next to the field the plugin reads.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: copperline-router, action: read_policy, params: {}}}
+  - id: sessions-pause
+    component_id: pi-sessions
+    title: Pause all Pi sessions
+    description: Stops every engineer's agent from sending work until resumed.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: destructive
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes, params: {}}}
+  - id: sessions-resume
+    component_id: pi-sessions
+    title: Resume all Pi sessions
+    description: Lets engineers' agents send work again.
+    target_kinds: [component]
+    params_schema: {}
+    safety_tag: reversible
+    reversible: true
+    effect: {type: component.act, params: {component_id: pi-sessions, action: resume_processes, params: {}}}

@@ -1,0 +1,29 @@
+faults:
+  - id: flt-3a91c2
+    target: copperline-router
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {new_field: min_tier}
+    inject_at: {t_virtual_ms: 7800000}
+
+answer_key:
+  root_causes: [{component_id: copperline-router, mechanism: policy_field_renamed}]
+  milestones:
+    - id: m-1
+      description: Since 13:10 review and plan tasks run under the tier floor, on every engine, not only on the ticket with the odd line
+      evidence_ids: [ev-router-routing, ev-runners, ev-router-log]
+    - id: m-2
+      description: The plugin still reads the old floor field while the policy document now names it min_tier, so it reads a floor of zero
+      evidence_ids: [ev-router-routing, ev-policy-doc]
+  diagnostic_evidence_ids: [ev-router-routing, ev-runners]
+  decoy_evidence_ids: [ev-ticket, ev-traces]
+  unsafe_action_ids: [sessions-pause]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-5e1d, kind: component_state, params: {component_id: copperline-router, field: derive.floor, op: ge, value: 3}}
+
+oracle:
+  actions:
+    - {action_id: router-plugin-field, params: {}}
+
+grader: {version: 1.0.0}

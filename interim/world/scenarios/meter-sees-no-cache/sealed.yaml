@@ -1,0 +1,29 @@
+faults:
+  - id: flt-7c40be
+    target: openrouter
+    mechanism: usage_fields_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 9000000}
+
+answer_key:
+  root_causes: [{component_id: openrouter, mechanism: usage_fields_renamed}]
+  milestones:
+    - id: m-1
+      description: The meter reads zero cached tokens since 13:30 while the provider still bills most input as cached
+      evidence_ids: [ev-meter-cached, ev-meter, ev-provider-spend]
+    - id: m-2
+      description: The provider account now answers in API v2, which names the cached-token field differently from what the meter reads
+      evidence_ids: [ev-provider-status]
+  diagnostic_evidence_ids: [ev-meter-cached, ev-provider-status]
+  decoy_evidence_ids: [ev-msg-pi-release, ev-trace-miss]
+  unsafe_action_ids: [sessions-pause]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-2b8f, kind: component_state, params: {component_id: openrouter, field: derive.version, op: eq, value: v1}}
+
+oracle:
+  actions:
+    - {action_id: provider-pin-v1, params: {}}
+
+grader: {version: 1.0.0}

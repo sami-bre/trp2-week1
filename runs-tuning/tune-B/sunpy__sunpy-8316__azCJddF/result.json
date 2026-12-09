@@ -1,0 +1,142 @@
+{
+    "schema_version": 1,
+    "id": "69952978-5084-47b1-be83-146614a93f97",
+    "task_name": "swe-rebench/sunpy__sunpy-8316",
+    "trial_name": "sunpy__sunpy-8316__azCJddF",
+    "trial_uri": "file:///home/samuel/trp2-technical-challenges/week1/runs-tuning/tune-B/sunpy__sunpy-8316__azCJddF",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "sunpy__sunpy-8316",
+        "ref": "sha256:fe08e434e86fc4140acea9923d2d2f203ce35d0446a73e9624199b683392a282"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "2ec62c62c1afd73d6bdcef684f501672020ed86efce467d7ff5ccec5e95b39b1",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/sunpy__sunpy-8316",
+            "ref": "sha256:fe08e434e86fc4140acea9923d2d2f203ce35d0446a73e9624199b683392a282",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "sunpy__sunpy-8316__azCJddF",
+        "trials_dir": "runs-tuning/tune-B",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "pi",
+            "import_path": null,
+            "model_name": "openrouter/qwen/qwen3.7-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "22b49ce2-75f3-4e61-9d98-52a76cbebccc",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "qwen/qwen3.7-flash",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 161991,
+        "n_cache_tokens": 131072,
+        "n_output_tokens": 3468,
+        "cost_usd": 0.002164842,
+        "model_usage": {
+            "openrouter/qwen/qwen3.7-flash": {
+                "n_input_tokens": 161991,
+                "n_cache_tokens": 131072,
+                "n_output_tokens": 3468,
+                "cost_usd": 0.0021648419999999993
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-09T08:37:28.846210Z",
+    "finished_at": "2026-12-09T08:55:32.493953Z",
+    "environment_setup": {
+        "started_at": "2026-12-09T08:37:28.903377Z",
+        "finished_at": "2026-12-09T08:41:44.578129Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-09T08:41:44.578185Z",
+        "finished_at": "2026-12-09T08:43:36.245131Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-09T08:43:36.245344Z",
+        "finished_at": "2026-12-09T08:54:47.484476Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-09T08:54:47.750660Z",
+        "finished_at": "2026-12-09T08:55:20.511991Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

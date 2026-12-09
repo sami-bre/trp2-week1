@@ -1,0 +1,151 @@
+Updated 1 path from 6a2ed8c56
+Internet access disabled
+============================= test session starts ==============================
+collecting ... collected 66 items
+
+sunpy/net/tests/test_scraper.py::test_directory_date_pattern PASSED                                                                                                          [  1%]
+sunpy/net/tests/test_scraper.py::test_directory_date_pattern_new_format PASSED                                                                                               [  3%]
+sunpy/net/tests/test_scraper.py::test_directory_date_pattern_false PASSED                                                                                                    [  4%]
+sunpy/net/tests/test_scraper.py::test_directory_date_patternFalse_new_format PASSED                                                                                          [  6%]
+sunpy/net/tests/test_scraper.py::test_directory_obs_pattern PASSED                                                                                                           [  7%]
+sunpy/net/tests/test_scraper.py::test_directory_obs_pattern_new_format PASSED                                                                                                [  9%]
+sunpy/net/tests/test_scraper.py::test_directory_range PASSED                                                                                                                 [ 10%]
+sunpy/net/tests/test_scraper.py::test_directory_range_new_format PASSED                                                                                                      [ 12%]
+sunpy/net/tests/test_scraper.py::test_directory_regex PASSED                                                                                                                 [ 13%]
+sunpy/net/tests/test_scraper.py::test_directory_regex_new_format PASSED                                                                                                      [ 15%]
+sunpy/net/tests/test_scraper.py::test_directory_rangeFalse PASSED                                                                                                            [ 16%]
+sunpy/net/tests/test_scraper.py::test_directory_range_false_new_format PASSED                                                                                                [ 18%]
+sunpy/net/tests/test_scraper.py::test_no_date_directory PASSED                                                                                                               [ 19%]
+sunpy/net/tests/test_scraper.py::testNoDateDirectory_new_format PASSED                                                                                                       [ 21%]
+sunpy/net/tests/test_scraper.py::test_directory_range_hours PASSED                                                                                                           [ 22%]
+sunpy/net/tests/test_scraper.py::test_directory_range_hours_new_format PASSED                                                                                                [ 24%]
+sunpy/net/tests/test_scraper.py::test_directory_range_single PASSED                                                                                                          [ 25%]
+sunpy/net/tests/test_scraper.py::test_directory_range_single_new_format PASSED                                                                                               [ 27%]
+sunpy/net/tests/test_scraper.py::test_directory_range_month PASSED                                                                                                           [ 28%]
+sunpy/net/tests/test_scraper.py::test_directory_range_month_new_format PASSED                                                                                                [ 30%]
+sunpy/net/tests/test_scraper.py::test_extract_dates_using_pattern PASSED                                                                                                     [ 31%]
+sunpy/net/tests/test_scraper.py::test_extract_dates_not_separators PASSED                                                                                                    [ 33%]
+sunpy/net/tests/test_scraper.py::test_extract_dates_not_separators_and_similar PASSED                                                                                        [ 34%]
+sunpy/net/tests/test_scraper.py::test_url PASSED                                                                                                                             [ 36%]
+sunpy/net/tests/test_scraper.py::test_url_pattern PASSED                                                                                                                     [ 37%]
+sunpy/net/tests/test_scraper.py::test_url_pattern_new_format[_{{year:4d}}{{month:2d}}{{day:2d}}__{{millisecond:3d}}c{{:5d}}_{{:2d}}{{}}.fts-_20201535__012c12345_33 .fts-metadict0] PASSED [ 39%]
+sunpy/net/tests/test_scraper.py::test_url_pattern_new_format[fd_{{year:4d}}{{month:2d}}{{day:2d}}_{{hour:2d}}{{minute:2d}}{{second:2d}}_{{millisecond:3d}}.fts-fd_20130410_231211_119.fts-metadict1] PASSED [ 40%]
+sunpy/net/tests/test_scraper.py::test_url_pattern_milliseconds_generic PASSED                                                                                                [ 42%]
+sunpy/net/tests/test_scraper.py::test_url_pattern_milliseconds_zero_padded PASSED                                                                                            [ 43%]
+sunpy/net/tests/test_scraper.py::test_url_pattern_milliseconds_zero_padded_new_format PASSED                                                                                 [ 45%]
+sunpy/net/tests/test_scraper.py::test_files_range_same_directory_local PASSED                                                                                                [ 46%]
+sunpy/net/tests/test_scraper.py::test_files_range_same_directory_local_new_format PASSED                                                                                     [ 48%]
+sunpy/net/tests/test_scraper.py::test_files_range_same_directory_remote SKIPPED                                                                                              [ 50%]
+sunpy/net/tests/test_scraper.py::test_files_range_same_directory_remote_new_format SKIPPED                                                                                   [ 51%]
+sunpy/net/tests/test_scraper.py::test_files_range_same_directory_months_remote SKIPPED                                                                                       [ 53%]
+sunpy/net/tests/test_scraper.py::test_files_range_same_directory_months_remote_new_format SKIPPED                                                                            [ 54%]
+sunpy/net/tests/test_scraper.py::test_ftp SKIPPED (need --remote-data
+option to run)                                                                                                                                                               [ 56%]
+sunpy/net/tests/test_scraper.py::test_ftp_new_format SKIPPED (need
+--remote-data option to run)                                                                                                                                                 [ 57%]
+sunpy/net/tests/test_scraper.py::test_filelist_url_missing_directory_new_format SKIPPED                                                                                      [ 59%]
+sunpy/net/tests/test_scraper.py::test_filelist_url_missing_directory SKIPPED                                                                                                 [ 60%]
+sunpy/net/tests/test_scraper.py::test_filelist_relative_hrefs SKIPPED                                                                                                        [ 62%]
+sunpy/net/tests/test_scraper.py::test_filelist_relative_hrefs_new_format SKIPPED                                                                                             [ 63%]
+sunpy/net/tests/test_scraper.py::test_regex[MyFile_%Y_%M_%e\\.(\\D){2}\\.fits-MyFile_2020_55_234.aa.fits] PASSED                                                             [ 65%]
+sunpy/net/tests/test_scraper.py::test_regex[(\\d){5}_(\\d){2}\\.fts-01122_25.fts] PASSED                                                                                     [ 66%]
+sunpy/net/tests/test_scraper.py::test_regex[_%Y%m%d__%ec(\\d){5}_(\\d){2}\\s.fts-_20201535__012c12345_33 .fts] PASSED                                                        [ 68%]
+sunpy/net/tests/test_scraper.py::test_regex_data SKIPPED (need --remote-
+data option to run)                                                                                                                                                          [ 69%]
+sunpy/net/tests/test_scraper.py::test_extract_files_meta SKIPPED (need
+--remote-data option to run)                                                                                                                                                 [ 71%]
+sunpy/net/tests/test_scraper.py::test_extract_files_meta_new_format SKIPPED                                                                                                  [ 72%]
+sunpy/net/tests/test_scraper.py::test_no_directory PASSED                                                                                                                    [ 74%]
+sunpy/net/tests/test_scraper.py::test_no_directory_new_format PASSED                                                                                                         [ 75%]
+sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict0-2000-01-01 00:00:00-2000-12-31 23:59:59.999000] PASSED                                            [ 77%]
+sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict1-2016-02-01 00:00:00-2016-02-29 23:59:59.999000] PASSED                                            [ 78%]
+sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict2-2019-02-28 00:00:00-2019-02-28 23:59:59.999000] PASSED                                            [ 80%]
+sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict3-2020-07-31 23:59:59-2020-07-31 23:59:59.999000] PASSED                                            [ 81%]
+sunpy/net/tests/test_scraper.py::test_parse_pattern_data_new_format SKIPPED                                                                                                  [ 83%]
+sunpy/net/tests/test_scraper.py::test_yearly_overlap SKIPPED (need
+--remote-data option to run)                                                                                                                                                 [ 84%]
+sunpy/net/tests/test_scraper.py::test_yearly_overlap_new_format SKIPPED                                                                                                      [ 86%]
+sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[400-1-Bad Request] PASSED                                                                    [ 87%]
+sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[403-1-Forbidden] PASSED                                                                      [ 89%]
+sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[429-6-Too Many Requests] PASSED                                                              [ 90%]
+sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[504-6-Gateway Timeout] PASSED                                                                [ 92%]
+sunpy/net/tests/test_scraper.py::test_connection_error_new_format PASSED                                                                                                     [ 93%]
+sunpy/net/tests/test_scraper.py::test_http_404_error_debug_message_new_format PASSED                                                                                         [ 95%]
+sunpy/net/tests/test_scraper.py::test_check_timerange PASSED                                                                                                                 [ 96%]
+sunpy/net/tests/test_scraper.py::test_check_timerange_new_pattern PASSED                                                                                                     [ 98%]
+sunpy/net/tests/test_scraper.py::test_local_expected_directory_doesnt_exist PASSED                                                                                           [100%]
+
+================================================================================= warnings summary =================================================================================
+../opt/conda/envs/testbed/lib/python3.12/site-packages/_pytest/config/__init__.py:1428
+  /opt/conda/envs/testbed/lib/python3.12/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: asdf_schema_root
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+../opt/conda/envs/testbed/lib/python3.12/site-packages/_pytest/config/__init__.py:1428
+  /opt/conda/envs/testbed/lib/python3.12/site-packages/_pytest/config/__init__.py:1428: PytestConfigWarning: Unknown config option: asdf_schema_tests_enabled
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================================================================================== PASSES ======================================================================================
+___________________________________________________________________ test_http_404_error_debug_message_new_format ___________________________________________________________________
+------------------------------------------------------------------------------- Captured stdout call -------------------------------------------------------------------------------
+DEBUG: Directory http://test.com/ not found. [sunpy.net.scraper]
+-------------------------------------------------------------------------------- Captured log call ---------------------------------------------------------------------------------
+DEBUG    sunpy:scraper.py:378 Directory http://test.com/ not found.
+============================================================================= short test summary info ==============================================================================
+PASSED sunpy/net/tests/test_scraper.py::test_directory_date_pattern
+PASSED sunpy/net/tests/test_scraper.py::test_directory_date_pattern_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_date_pattern_false
+PASSED sunpy/net/tests/test_scraper.py::test_directory_date_patternFalse_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_obs_pattern
+PASSED sunpy/net/tests/test_scraper.py::test_directory_obs_pattern_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_regex
+PASSED sunpy/net/tests/test_scraper.py::test_directory_regex_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_rangeFalse
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_false_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_no_date_directory
+PASSED sunpy/net/tests/test_scraper.py::testNoDateDirectory_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_hours
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_hours_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_single
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_single_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_month
+PASSED sunpy/net/tests/test_scraper.py::test_directory_range_month_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_extract_dates_using_pattern
+PASSED sunpy/net/tests/test_scraper.py::test_extract_dates_not_separators
+PASSED sunpy/net/tests/test_scraper.py::test_extract_dates_not_separators_and_similar
+PASSED sunpy/net/tests/test_scraper.py::test_url
+PASSED sunpy/net/tests/test_scraper.py::test_url_pattern
+PASSED sunpy/net/tests/test_scraper.py::test_url_pattern_new_format[_{{year:4d}}{{month:2d}}{{day:2d}}__{{millisecond:3d}}c{{:5d}}_{{:2d}}{{}}.fts-_20201535__012c12345_33 .fts-metadict0]
+PASSED sunpy/net/tests/test_scraper.py::test_url_pattern_new_format[fd_{{year:4d}}{{month:2d}}{{day:2d}}_{{hour:2d}}{{minute:2d}}{{second:2d}}_{{millisecond:3d}}.fts-fd_20130410_231211_119.fts-metadict1]
+PASSED sunpy/net/tests/test_scraper.py::test_url_pattern_milliseconds_generic
+PASSED sunpy/net/tests/test_scraper.py::test_url_pattern_milliseconds_zero_padded
+PASSED sunpy/net/tests/test_scraper.py::test_url_pattern_milliseconds_zero_padded_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_files_range_same_directory_local
+PASSED sunpy/net/tests/test_scraper.py::test_files_range_same_directory_local_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_regex[MyFile_%Y_%M_%e\\.(\\D){2}\\.fits-MyFile_2020_55_234.aa.fits]
+PASSED sunpy/net/tests/test_scraper.py::test_regex[(\\d){5}_(\\d){2}\\.fts-01122_25.fts]
+PASSED sunpy/net/tests/test_scraper.py::test_regex[_%Y%m%d__%ec(\\d){5}_(\\d){2}\\s.fts-_20201535__012c12345_33 .fts]
+PASSED sunpy/net/tests/test_scraper.py::test_no_directory
+PASSED sunpy/net/tests/test_scraper.py::test_no_directory_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict0-2000-01-01 00:00:00-2000-12-31 23:59:59.999000]
+PASSED sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict1-2016-02-01 00:00:00-2016-02-29 23:59:59.999000]
+PASSED sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict2-2019-02-28 00:00:00-2019-02-28 23:59:59.999000]
+PASSED sunpy/net/tests/test_scraper.py::test_get_timerange_with_extractor[exdict3-2020-07-31 23:59:59-2020-07-31 23:59:59.999000]
+PASSED sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[400-1-Bad Request]
+PASSED sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[403-1-Forbidden]
+PASSED sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[429-6-Too Many Requests]
+PASSED sunpy/net/tests/test_scraper.py::test_http_errors_with_enqueue_limit_new_format[504-6-Gateway Timeout]
+PASSED sunpy/net/tests/test_scraper.py::test_connection_error_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_http_404_error_debug_message_new_format
+PASSED sunpy/net/tests/test_scraper.py::test_check_timerange
+PASSED sunpy/net/tests/test_scraper.py::test_check_timerange_new_pattern
+PASSED sunpy/net/tests/test_scraper.py::test_local_expected_directory_doesnt_exist
+SKIPPED [16] ../opt/conda/envs/testbed/lib/python3.12/site-packages/pytest_remotedata/plugin.py:81: need --remote-data option to run
+=================================================================== 50 passed, 16 skipped, 2 warnings in 26.67s ====================================================================
+Updated 1 path from 6a2ed8c56
+SWE-rebench results:
+PASSED

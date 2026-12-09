@@ -1,0 +1,83 @@
+id: software/copperline-agent-platform
+version: 0.2.0
+domain: software
+title: Copperline agent platform
+components:
+  - id: pi-sessions
+    title: Engineers' Pi sessions
+    use: software/task-runner@1.0.0
+    props:
+      processes: 8
+      tasks_per_min: 4
+      input_tokens: 60000
+      output_tokens: 800
+      cached_share_bp: 8800
+      floor_share_bp: 2000
+      retry_copies: 0
+  - id: copperline-router
+    title: copperline-router (Pi plugin)
+    use: software/model-router@1.0.0
+    props:
+      premium_model: anthropic/claude-haiku-5.5
+      standard_model: openai/gpt-6-luna
+      economy_model: qwen/qwen3.7-flash
+      floor_paths: [review, plan]
+      floor_tier: 3
+      default_tier: 1
+      fallback_respects_floor: true
+      max_fallbacks: 1
+      policy_field: floor
+      budget_scope: shared
+      processes: 8
+      plan_rpm: 600
+      api_key: copperline-openrouter
+  - id: openrouter
+    title: OpenRouter gateway
+    use: software/llm-provider@1.0.0
+    props:
+      premium_model: anthropic/claude-haiku-5.5
+      standard_model: openai/gpt-6-luna
+      economy_model: qwen/qwen3.7-flash
+      premium_price: 10
+      standard_price: 5
+      economy_price: 3
+      cached_price_bp: 1000
+      output_price_multiple: 5
+      rpm_per_key: 600
+      api_version: v1
+  - id: cost-meter
+    title: Agent cost meter
+    use: software/usage-meter@1.0.0
+    props:
+      cached_field: cached_tokens
+      cached_price_bp: 1000
+      daily_budget_minor: 4000
+      output_price_multiple: 5
+  - id: agent-platform-chat
+    title: "#agent-platform"
+    use: builtin/chat@1
+    props:
+      card:
+        purpose: Where engineers report agent problems and the tooling team answers.
+        owner: Tooling team
+  - id: runbooks
+    title: Tooling runbooks and POLICY.md
+    use: builtin/knowledge_base@1
+    props:
+      card:
+        purpose: "POLICY.md (the routing policy in plain words: review tasks touch payments/ or auth/, plan tasks write sub-task specs; both have a tier floor), the router runbook and the off switch."
+        owner: Tooling team
+  - id: decision-traces
+    title: Router decision traces
+    use: builtin/audit_log@1
+    props:
+      card:
+        purpose: "One JSONL record per routing decision: engine advice, policy rule fired, stay and switch estimates, reported usage."
+        owner: Tooling team
+connectors:
+  - {id: c-tasks, kind: query, from: pi-sessions.tasks_out, to: copperline-router.tasks_in}
+  - {id: c-requests, kind: query, from: copperline-router.requests_out, to: openrouter.requests_in}
+  - {id: c-responses, kind: query, from: openrouter.responses_out, to: copperline-router.responses_in}
+  - {id: c-results, kind: query, from: copperline-router.results_out, to: pi-sessions.results_in}
+  - {id: c-usage, kind: stream, from: openrouter.usage_out, to: cost-meter.usage_in}
+context: {}

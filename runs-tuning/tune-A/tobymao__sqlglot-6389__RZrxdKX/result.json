@@ -1,0 +1,142 @@
+{
+    "schema_version": 1,
+    "id": "dbc1c94c-ea0a-4dc8-8625-ee0bf45ced86",
+    "task_name": "swe-rebench/tobymao__sqlglot-6389",
+    "trial_name": "tobymao__sqlglot-6389__RZrxdKX",
+    "trial_uri": "file:///home/samuel/trp2-technical-challenges/week1/runs-tuning/tune-A/tobymao__sqlglot-6389__RZrxdKX",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "tobymao__sqlglot-6389",
+        "ref": "sha256:2f562ce9d24bec5181bf70f4cf044029fac5bcd2af4698382fcf9a3dcb20f374"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "e469c895135c3fff0d503964944cf7ccce883b084e7dc18cf27e03aa64df3989",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/tobymao__sqlglot-6389",
+            "ref": "sha256:2f562ce9d24bec5181bf70f4cf044029fac5bcd2af4698382fcf9a3dcb20f374",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "tobymao__sqlglot-6389__RZrxdKX",
+        "trials_dir": "runs-tuning/tune-A",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "pi",
+            "import_path": null,
+            "model_name": "openrouter/anthropic/claude-haiku-5.5",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2ce1029c-5fc8-49e0-b470-a10ccd059626",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "anthropic/claude-haiku-5.5",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 79696,
+        "n_cache_tokens": 69898,
+        "n_output_tokens": 3900,
+        "cost_usd": 0.00387313,
+        "model_usage": {
+            "openrouter/anthropic/claude-haiku-5.5": {
+                "n_input_tokens": 79696,
+                "n_cache_tokens": 69898,
+                "n_output_tokens": 3900,
+                "cost_usd": 0.00387313
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-09T08:55:48.147240Z",
+    "finished_at": "2026-12-09T08:59:38.534344Z",
+    "environment_setup": {
+        "started_at": "2026-12-09T08:55:48.180802Z",
+        "finished_at": "2026-12-09T08:55:50.345530Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-09T08:55:50.345556Z",
+        "finished_at": "2026-12-09T08:58:19.833189Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-09T08:58:19.833392Z",
+        "finished_at": "2026-12-09T08:59:25.012561Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-09T08:59:25.272924Z",
+        "finished_at": "2026-12-09T08:59:26.842343Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

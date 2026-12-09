@@ -1,0 +1,124 @@
+{
+    "schema_version": 1,
+    "id": "f4a3101e-5a83-4ce7-bffd-0f3c46c74adf",
+    "task_name": "swe-rebench/getmoto__moto-9727",
+    "trial_name": "getmoto__moto-9727__aUsP3PG",
+    "trial_uri": "file:///home/samuel/trp2-technical-challenges/week1/runs-tuning/smoke-B-moto-9727-r2/getmoto__moto-9727__aUsP3PG",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "getmoto__moto-9727",
+        "ref": "sha256:3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4"
+    },
+    "source": "swe-rebench/swe-rebench-leaderboard",
+    "task_checksum": "15bb84eef2612a1ce81e92835bc5a3f756877e3ebed11dd3a9bf451fb5c250ec",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/getmoto__moto-9727",
+            "ref": "sha256:3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4",
+            "overwrite": false,
+            "download_dir": null,
+            "source": "swe-rebench/swe-rebench-leaderboard"
+        },
+        "trial_name": "getmoto__moto-9727__aUsP3PG",
+        "trials_dir": "runs-tuning/smoke-B-moto-9727-r2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "pi",
+            "import_path": null,
+            "model_name": "openrouter/qwen/qwen3.7-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "685aa70c-265c-413d-9ebd-a2e7a0107f16",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "qwen/qwen3.7-flash",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "RuntimeError",
+        "exception_message": "Docker compose command failed for environment getmoto__moto-9727. Command: docker compose --project-name getmoto__moto-9727__ausp3pg__env --project-directory /home/samuel/.cache/harbor/tasks/packages/swe-rebench/getmoto__moto-9727/3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4/environment -f /tmp/tmpc3ub6gtf/getmoto__moto-9727__aUsP3PG__env-docker-compose-resources.json -f /home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpztk34m1x/docker-compose-environment.json -f /tmp/tmp23w4loig/docker-compose-mounts.json up --detach --wait. Return code: 1. Stdout:  Image getmoto__moto-9727__ausp3pg__env-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 792B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 282B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9\n#5 resolve docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9 0.0s done\n#5 DONE 0.0s\n\n#6 [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh\n#6 CACHED\n\n#7 [3/3] RUN mkdir -p /logs\n#7 CACHED\n\n#8 exporting to image\n#8 exporting layers done\n#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb\n#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb done\n#8 exporting config sha256:ff5cc70161d915fb9d130b462cc7129fc3334f12bbaf06c77c7810196f416f44 done\n#8 exporting attestation manifest sha256:3eaa64e3ed5e666976365165a8b9ac724c198c41835044f7e53dcc130e012855 done\n#8 exporting manifest list sha256:dfc47f32f08d92e659e821f2737aa3be3f79822071c5bfa39bb8199e8a2d7993 done\n#8 naming to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done\n#8 unpacking to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done\n#8 DONE 0.1s\n\n#9 resolving provenance for metadata file\n#9 DONE 0.0s\n Image getmoto__moto-9727__ausp3pg__env-main Built \n Network getmoto__moto-9727__ausp3pg__env_default Creating \n Network getmoto__moto-9727__ausp3pg__env_default Creating \n Network getmoto__moto-9727__ausp3pg__env_default Error Error response from daemon: all predefined address pools have been fully subnetted\n network:default failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted \n Container getmoto__moto-9727__ausp3pg__env-main-1 Creating \nfailed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted\n. Stderr: None. ",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 614, in run\n    await self._prepare()\n  File \"/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 657, in _prepare\n    await self._setup_agent_environment()\n  File \"/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1895, in _setup_agent_environment\n    await self._start_agent_environment()\n  File \"/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1901, in _start_agent_environment\n    await asyncio.wait_for(\n    ...<4 lines>...\n    )\n  File \"/home/samuel/.local/share/uv/python/cpython-3.14.2-linux-x86_64-gnu/lib/python3.14/asyncio/tasks.py\", line 488, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py\", line 1134, in start\n    await self._run_docker_compose_command([\"up\", *runtime.up_args])\n  File \"/home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py\", line 808, in _run_docker_compose_command\n    raise RuntimeError(\n    ...<5 lines>...\n    )\nRuntimeError: Docker compose command failed for environment getmoto__moto-9727. Command: docker compose --project-name getmoto__moto-9727__ausp3pg__env --project-directory /home/samuel/.cache/harbor/tasks/packages/swe-rebench/getmoto__moto-9727/3a0bfaedce7f46e968b6138ad434d6ad445abf454ffb50c65137c5b0d0f7a1c4/environment -f /tmp/tmpc3ub6gtf/getmoto__moto-9727__aUsP3PG__env-docker-compose-resources.json -f /home/samuel/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpztk34m1x/docker-compose-environment.json -f /tmp/tmp23w4loig/docker-compose-mounts.json up --detach --wait. Return code: 1. Stdout:  Image getmoto__moto-9727__ausp3pg__env-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 792B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 282B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/3] FROM docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9\n#5 resolve docker.io/swerebench/sweb.eval.x86_64.getmoto_1776_moto-9727:latest@sha256:323653523e2d652df37b1bb370a0d07bd13de67bd1b8f3d10a8a7793e5636db9 0.0s done\n#5 DONE 0.0s\n\n#6 [2/3] RUN (curl -fsSL \"https://astral.sh/uv/0.7.13/install.sh\" 2>/dev/null || wget -qO- \"https://astral.sh/uv/0.7.13/install.sh\") | UV_INSTALL_DIR=/usr/local/bin sh\n#6 CACHED\n\n#7 [3/3] RUN mkdir -p /logs\n#7 CACHED\n\n#8 exporting to image\n#8 exporting layers done\n#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb\n#8 exporting manifest sha256:73b365419c3dfec9eba56a90237b748797761d67066b1c419e4faa7a919453cb done\n#8 exporting config sha256:ff5cc70161d915fb9d130b462cc7129fc3334f12bbaf06c77c7810196f416f44 done\n#8 exporting attestation manifest sha256:3eaa64e3ed5e666976365165a8b9ac724c198c41835044f7e53dcc130e012855 done\n#8 exporting manifest list sha256:dfc47f32f08d92e659e821f2737aa3be3f79822071c5bfa39bb8199e8a2d7993 done\n#8 naming to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done\n#8 unpacking to docker.io/library/getmoto__moto-9727__ausp3pg__env-main:latest done\n#8 DONE 0.1s\n\n#9 resolving provenance for metadata file\n#9 DONE 0.0s\n Image getmoto__moto-9727__ausp3pg__env-main Built \n Network getmoto__moto-9727__ausp3pg__env_default Creating \n Network getmoto__moto-9727__ausp3pg__env_default Creating \n Network getmoto__moto-9727__ausp3pg__env_default Error Error response from daemon: all predefined address pools have been fully subnetted\n network:default failed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted \n Container getmoto__moto-9727__ausp3pg__env-main-1 Creating \nfailed to create network getmoto__moto-9727__ausp3pg__env_default: Error response from daemon: all predefined address pools have been fully subnetted\n. Stderr: None. \n",
+        "occurred_at": "2026-12-09T08:04:35.920069Z",
+        "policy": {
+            "should_retry": true,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-12-09T08:01:58.266251Z",
+    "finished_at": "2026-12-09T08:04:37.205376Z",
+    "environment_setup": {
+        "started_at": "2026-12-09T08:01:58.293942Z",
+        "finished_at": "2026-12-09T08:04:35.918494Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null,
+    "reward_valid": false
+}
