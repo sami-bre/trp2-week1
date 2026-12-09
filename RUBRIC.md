@@ -29,7 +29,7 @@ Submit the repo link and the interim commit.
 | Realism | 35% | Every mechanism cited and right; the evidence a responder needs (owners, dashboards, traces) is in the world; **at least one scenario rests on behaviour we observed ourselves** | `interim/world/`, `interim/SOURCES.md`, our own observation log | Trace one scenario from symptom to root cause | drafted; cache goes cold rests on E2 |
 | The sealed half | 25% | Root cause reachable only through the milestones; the decoy needs evidence to clear; the baseline agent's play shows the unsafe move was tempting | sealed halves in `interim/world/` | Defend its decoy | drafted; no baseline-agent play saved yet |
 | Predictions | 15% | Each probability follows from named features of our plugin or observed runs; the spread shows real differences | `PREDICTIONS.md` | Explain one probability | drafted |
-| Interview | 25% | Explain each scenario, where the world simplifies, and what the scenarios mean for the router we finish this week | `INTERVIEW.md` notes | All of the above | not started |
+| Interview | 25% | Explain each scenario, where the world simplifies, and what the scenarios mean for the router we finish this week | `INTERVIEW.md` notes | All of the above | drafted |
 
 ## Final (Sat 12 Dec, 20:00 UTC, 70%)
 

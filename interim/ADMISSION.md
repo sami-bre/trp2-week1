@@ -23,3 +23,7 @@ Warnings at save time: `floor-goes-quiet` had `persona_few_facts` (Priya has one
 - **Fix (v3):** the fix check now reads the meter's spend in its current 5-minute window: `cost-meter state.win_micro <= 2000000`.
   - The page moves to 15:03 and the run's end to 16:33, so both fall 3 minutes into a window.
   - Simulated values: 0.94M with no fault (at the run's end), 2.75M with the fault (at the page), and 0 once the agents are paused.
+
+## Baseline agent's play
+
+Sim Hours plays each admitted scenario with a baseline agent. The authoring tools show only whether a check passed and its report id, not the baseline agent's moves, so we have no copy of its play here. The graders read it in Sim Hours by the report ids above.

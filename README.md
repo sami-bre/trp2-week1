@@ -33,6 +33,7 @@ The cache goes cold rests on behaviour we observed ourselves: in `EXPERIMENTS.md
 | File | What it holds |
 |---|---|
 | `RUBRIC.md` | Every scored row of the interim and the final, and the file that proves each one |
+| `INTERVIEW.md` | Notes for the interview: each scenario traced, its decoy defended, one probability explained, and what the scenarios mean for our router |
 | `PLAN.md` | The day-by-day plan for the week |
 | `EXPERIMENTS.md`, `FAILURES.md` | What we tried and what broke, newest first |
 | `docs/research/` | Saved model, price and host data from OpenRouter, plus notes on Pi and Sim Hours |
